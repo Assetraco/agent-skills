@@ -1,0 +1,16 @@
+{
+  "name": "assetra",
+  "owner": { "name": "Assetra", "url": "https://assetra.co" },
+  "metadata": {
+    "description": "Graded trading card prices for AI agents: sold comps, per-grade values with evidence, live auctions, cert lookups."
+  },
+  "plugins": [
+    {
+      "name": "assetra",
+      "source": "./",
+      "description": "Assetra skills (pokemon-card-prices, trading-card-valuation) plus the read-only Assetra MCP server (https://assetra.co/mcp) for graded card prices, comps, auctions and certs.",
+      "homepage": "https://assetra.co",
+      "category": "data"
+    }
+  ]
+}
