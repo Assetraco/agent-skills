@@ -1,6 +1,6 @@
 # Assetra Agent Skills: Pokémon & Trading Card Market Intelligence
 
-Official [Assetra](https://assetra.co) skills and MCP setup guides for AI agents. They teach Claude, ChatGPT, Cursor, Codex and any agent that loads [Agent Skills](https://agentskills.io) how to value graded cards with real market receipts, audit live auctions, scan slab photos, manage an Assetra portfolio, mark cards as sold, and set auction watchlist alerts.
+Official [Assetra for AI](https://assetra.co/ai) skills, MCP setup guides, and OpenAPI reference for AI agents ([assetra.co/ai](https://assetra.co/ai) · [assetra.co](https://assetra.co)). They teach Claude, ChatGPT, Cursor, Codex and any agent that loads [Agent Skills](https://agentskills.io) how to value graded cards with real market receipts, audit live auctions, verify PSA/BGS/CGC cert numbers, price One Piece & Pokémon slabs, scan slab photos, manage an Assetra portfolio, mark cards as sold, and set auction watchlist alerts.
 
 Assetra records completed sales of graded cards (PSA, BGS, CGC) across eBay, Goldin, Fanatics Collect, Heritage, ALT, SNKRDUNK, Cardova and PokeColor for Pokémon, One Piece, Magic: The Gathering and Yu-Gi-Oh!. Every price comes with the completed sales behind it.
 
@@ -10,6 +10,9 @@ Assetra records completed sales of graded cards (PSA, BGS, CGC) across eBay, Gol
 | --- | --- |
 | [`trading-card-valuation`](skills/trading-card-valuation/SKILL.md) | What is this graded card or slab worth, in any game? Recent comps, cert lookups, set checklists, record sales. |
 | [`pokemon-card-prices`](skills/pokemon-card-prices/SKILL.md) | How much is my Pokémon card worth? PSA 10 vs PSA 9? 1st Edition vs Unlimited? Japanese prices? Pokémon auctions ending soon? |
+| [`one-piece-card-prices`](skills/one-piece-card-prices/SKILL.md) | How much is a One Piece Manga Rare, Leader Alt Art or SP worth? English vs Japanese comps? PSA 10 vs BGS 10 Black Label or CGC Pristine 10? |
+| [`slab-auction-hunter`](skills/slab-auction-hunter/SKILL.md) | Find under-comp graded auctions ending soon across 8 venues, compute max hammer bid with buyer's premium, review neutral bidding/integrity notes, and follow lots. |
+| [`slab-cert-verify`](skills/slab-cert-verify/SKILL.md) | Verify a PSA, CGC or BGS cert number, pull the full-size grader slab photo, inspect prior recorded sales of that exact cert, and check matched card comps. |
 | [`slab-portfolio-and-alerts`](skills/slab-portfolio-and-alerts/SKILL.md) | Price a photo of a slab or stack of slabs, export custom CSV/tables, add slabs to My Collection, mark cards as sold (asking for cost/sold price & date), watch cards for auctions at any grade, or check live auctions from a photo/cert. |
 
 ## Two MCP endpoints
@@ -156,6 +159,7 @@ Everything public is also plain HTTPS GET, Markdown by default or JSON with `out
 
 - `https://assetra.co/.well-known/search?type=cards&q=moonbreon` (card name to ids), `type=sets`, `type=comps`, `type=live`
 - `https://assetra.co/.well-known/cert-lookup?cert=63571961&grader=PSA` (grader record, slab photo, prior cert sales & matched card)
+- [`https://assetra.co/openapi.json`](https://assetra.co/openapi.json) (read-only OpenAPI 3.1 spec for ChatGPT Custom GPT Actions & REST clients)
 
 Start at [`https://assetra.co/llms.txt`](https://assetra.co/llms.txt) or [`https://assetra.co/search.md`](https://assetra.co/search.md). Skill discovery index: [`https://assetra.co/.well-known/agent-skills/index.json`](https://assetra.co/.well-known/agent-skills/index.json).
 

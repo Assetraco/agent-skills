@@ -8,7 +8,7 @@
     {
       "name": "assetra",
       "source": "./",
-      "description": "Assetra skills (trading-card-valuation, pokemon-card-prices, slab-portfolio-and-alerts) plus the Assetra MCP server (https://assetra.co/mcp public, https://assetra.co/mcp/account OAuth) for graded card prices, comps, auctions, certs and portfolio management.",
+      "description": "6 Assetra skills (trading-card-valuation, pokemon-card-prices, one-piece-card-prices, slab-auction-hunter, slab-cert-verify, slab-portfolio-and-alerts) plus the Assetra MCP server (https://assetra.co/mcp public, https://assetra.co/mcp/account OAuth) for graded card prices, comps, auctions, certs and portfolio management.",
       "homepage": "https://assetra.co/ai",
       "category": "data"
     }

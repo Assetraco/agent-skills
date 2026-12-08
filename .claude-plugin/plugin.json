@@ -1,6 +1,6 @@
 {
   "name": "assetra",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Graded trading card prices, slab-photo valuation, auction audits, portfolio tracking and watchlist digests from Assetra (PSA, BGS, CGC).",
   "author": { "name": "Assetra", "url": "https://assetra.co" },
   "homepage": "https://assetra.co/ai",
