@@ -20,7 +20,7 @@ Assetra records completed sales of graded cards (PSA, BGS, CGC) across eBay, Gol
 | Endpoint | Auth | What it gives your AI |
 | --- | --- | --- |
 | **`https://assetra.co/mcp`** | None (free) | **8 read-only public tools** — card search, per-grade comps & evidence, sold comps feed, live auctions/listings, fast batch `price_slabs` (up to 25 slabs by label + cached cert), live cert lookup (with grader photo, prior cert sales & exact-grade estimate), set checklists, and public guides/playbooks. |
-| **`https://assetra.co/mcp/account`** | OAuth 2.1 (PKCE) | **All 8 public tools + 11 personal account tools (19 total)** — read your collection & watchlist, batch add/watch up to 25 slabs by cert, mark slabs as sold, follow auction lots for closing reminders, and poll unseen changes via `get_updates`. |
+| **`https://assetra.co/mcp/account`** | OAuth 2.1 (PKCE) | **All 8 public tools + 14 personal account tools (22 total)** — read & filter your collection & watchlist, update cost basis/notes, batch add/watch/follow/mark-sold up to 25 slabs/lots, and poll unseen changes via `get_updates`. |
 
 > **Account OAuth permissions:** Signing in to `/mcp/account` lets your assistant view your collection & watchlist, add slabs, record purchase cost / mark slabs sold, and set watchlist alerts. It **cannot** permanently delete slabs from your collection, read your email/password, or change account settings. Disconnect any time by removing the connector from your AI client.
 
@@ -132,26 +132,26 @@ Skills: copy the folders in `skills/` to `~/.codex/skills/`.
 | --- | --- |
 | `search_cards` | Card ids for a name, nickname, set, number or year, with each printing's recorded-sales count |
 | `get_card` | A card's value at every grade + reference image URL, or one grade's estimate with the exact sales behind it, population, weekly history, multi-card lots and live listings |
-| `search_sales` | Sold comps across the catalogue, by grade, set, year, game or marketplace |
-| `search_live_listings` | Open auctions (soonest ending first) and fixed-price listings |
+| `search_sales` | Sold comps across the catalogue, by grade, set, year, game, marketplace, format, value range, date window, or sort (`latest`, `highest`, `lowest`, `relevant`) |
+| `search_live_listings` | Open auctions and fixed-price listings, sorted by `ending_soon`, `bid_high`, `bid_low`, `newest`, `most_bids`, or `deal` with value, pop, closing-window and tag filters |
 | `price_slabs` | Fast batch pricing for 1–25 slabs in one call using label text + optional cert (cache/DB only, never blocks on slow live grader scrapes) |
 | `lookup_cert` | Live PSA, CGC or BGS cert lookup: grader slab photo URL, prior recorded sales of that exact cert, matched Assetra card, and exact-grade estimate inline |
-| `get_set` | A set's numbered checklist, or the set directory |
+| `get_set` | A set's numbered checklist, or the set directory sorted by `sales`, `volume`, `cards`, `avg_price`, `newest`, `oldest`, or `name` (plus `view: "specs"`) |
 | `read_page` | Guides, AI playbooks (`/ai/...`), record sales, lot pages and methodology as Markdown |
 
 ### Personal account tools (`https://assetra.co/mcp/account` · OAuth)
 
 | Tool | What it does |
 | --- | --- |
-| `get_my_collection` | Read your owned or sold slabs, total portfolio value, cost/gain and weekly market move |
-| `get_my_watchlist` | Read your followed auction lots (ending soonest first) and watched cards with their grade scopes |
+| `get_my_collection` | Read your owned or sold slabs with all 8 sorts (`value`, `value_low`, `gain`, `gain_low`, `cost`, `cost_low`, `change`, `latest`) and grader, grade, year, cost, unpriced & visibility filters |
+| `get_my_watchlist` | Read your followed auction lots (live or ended, sorted by `ending_soon`, `bid_high`, or `newest`) and watched cards with grader, grade, year & query filters |
 | `get_updates` | What's new since you last looked (or since a time): new sales and auctions on cards you own or watch, followed lots closing, portfolio moves; returns a cursor for scheduled checks |
-| `add_slab_to_collection` | Add a slab by cert number with optional `cost_usd`, `purchase_date` (`YYYY-MM-DD`) and `notes`; `watch: true` also watches the card |
+| `add_slab_to_collection` | Add a slab by cert number with optional `cost_usd`, `purchase_date` (`YYYY-MM-DD`) and `notes` (`watch: true` also watches the card) and get its exact-grade estimate & latest sale inline |
 | `add_slabs_to_collection` | The same for a stack: up to 25 slabs in one call |
-| `mark_slab_sold` | Mark an owned slab as sold with `sold_price_usd`, `sold_at` and optional `cost_usd`, venue and notes (agents confirm price & date with you first) |
-| `watch_card` | Watch a card (by card id/URL or slab cert) for new auctions and sales, without adding it to your collection; defaults to any grade and updates in place if you narrow it |
-| `watch_cards` | Watch up to 25 cards at once (e.g. every slab in a photo) |
-| `follow_auction` | Follow one auction lot, the same as hearting it on assetra.co: it shows in your watchlist, with new-bid alerts (push and Discord, at most every 30 minutes, every change in the final hour) and reminders before it closes |
+| `update_slab` | Update `cost_usd`, `purchase_date`, `purchase_source`, `notes`, `sale_state`, `asking_price_usd`, or public visibility on an existing slab |
+| `mark_slab_sold` / `mark_slabs_sold` | Mark one owned slab or a batch of up to 25 slabs as sold with `sold_price_usd`, `sold_at` and optional `cost_usd`, venue and notes (agents confirm price & date with you first) |
+| `watch_card` / `watch_cards` | Watch one card or up to 25 cards at once (with optional per-item `grades` overrides) for new auctions and sales, without adding them to your collection |
+| `follow_auction` / `follow_auctions` | Follow one auction lot or a batch of up to 25 lots for new-bid alerts (push and Discord) and closing reminders |
 | `unwatch_card` / `unfollow_auction` | Stop alerts for a card or a lot |
 
 Alerts are sent by Assetra (push, email or Discord, per your notification settings), not by the chat app.
