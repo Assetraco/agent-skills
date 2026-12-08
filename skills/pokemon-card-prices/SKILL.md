@@ -1,6 +1,6 @@
 ---
 name: pokemon-card-prices
-description: "Research Pokémon card prices with Assetra, covering graded card values (PSA, CGC, BGS), recent sold comps, historical auction results, live auctions, population counts and record sales for English, Japanese and other-language Pokémon cards. Use when the user asks how much a Pokémon card or slab is worth, compares prices across grades (PSA 10 vs PSA 9), asks about a 1st Edition, Shadowless or Japanese printing, wants recent Pokémon card sales, or looks for Pokémon auctions ending soon."
+description: "Research Pokémon card prices with Assetra, covering graded card values (PSA, CGC, BGS, SGC), recent sold comps, historical auction results, live auctions, population counts and record sales for English, Japanese and other-language Pokémon cards. Use when the user asks how much a Pokémon card or slab is worth, compares prices across grades (PSA 10 vs PSA 9), asks about a 1st Edition, Shadowless or Japanese printing, wants recent Pokémon card sales, or looks for Pokémon auctions ending soon."
 license: MIT
 compatibility: Needs network access to assetra.co. Works best with the Assetra MCP server; plain HTTPS GET works too.
 metadata:
@@ -69,7 +69,7 @@ Permissions: OAuth grants collection/watchlist read, adding slabs by cert, recor
 | `mark_slab_sold` | Account | Mark an owned slab as sold with `sold_price_usd`, `sold_at`, and optional `cost_usd` / `sold_source`. |
 | `watch_card` | Account | Watch a card (by card id/URL or cert) for auction & sale alerts. Omit `grades` to watch all grades; pass `grades` to narrow. |
 | `watch_cards` / `add_slabs_to_collection` | Account | The same for up to 25 items in one call (a photographed stack). `add_slab(s)_to_collection` also takes `watch: true`. |
-| `follow_auction` | Account | Follow one auction lot (the heart on a lot page): it shows in their watchlist on assetra.co, with reminders and the current bid before it closes. |
+| `follow_auction` | Account | Follow one auction lot (the heart on a lot page): it shows in their watchlist on assetra.co, with new-bid alerts (push and Discord, at most every 30 min, every change in the final hour) and closing reminders. |
 | `unwatch_card` / `unfollow_auction` | Account | Stop alerts for a card or a lot when the user asks. |
 | `get_updates` | Account | What's new since a time or since they last looked: new sales and auctions on owned and watched cards, followed lots closing, portfolio moves. Returns `checked_at` to pass as `since` next time. |
 

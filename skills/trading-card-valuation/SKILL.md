@@ -12,7 +12,7 @@ metadata:
 
 # Graded trading card valuation
 
-Assetra records completed sales of graded cards (PSA, BGS, CGC) from eBay, Goldin, Fanatics Collect, Heritage, ALT and other venues, and tracks open auctions and fixed-price listings, for Pokémon, One Piece, Magic: The Gathering and Yu-Gi-Oh!. Every price is in USD and comes with the sales behind it and links to the original listings. No account or API key is needed.
+Assetra records completed sales of graded cards (PSA, BGS, CGC, SGC) from eBay, Goldin, Fanatics Collect, Heritage, ALT and other venues, and tracks open auctions and fixed-price listings, for Pokémon, One Piece, Magic: The Gathering and Yu-Gi-Oh!. Every price is in USD and comes with the sales behind it and links to the original listings. No account or API key is needed.
 
 Use it for questions such as:
 
@@ -64,7 +64,7 @@ Permissions: OAuth grants collection/watchlist read, adding slabs by cert, recor
 | `mark_slab_sold` | Account | Mark an owned slab as sold with `sold_price_usd`, `sold_at`, and optional `cost_usd` / `sold_source`. |
 | `watch_card` | Account | Watch a card (by card id/URL or cert) for auction & sale alerts. Omit `grades` to watch all grades; pass `grades` to narrow. |
 | `watch_cards` / `add_slabs_to_collection` | Account | The same for up to 25 items in one call (a photographed stack). `add_slab(s)_to_collection` also takes `watch: true`. |
-| `follow_auction` | Account | Follow one auction lot (the heart on a lot page): it shows in their watchlist on assetra.co, with reminders and the current bid before it closes. |
+| `follow_auction` | Account | Follow one auction lot (the heart on a lot page): it shows in their watchlist on assetra.co, with new-bid alerts (push and Discord, at most every 30 min, every change in the final hour) and closing reminders. |
 | `unwatch_card` / `unfollow_auction` | Account | Stop alerts for a card or a lot when the user asks. |
 | `get_updates` | Account | What's new since a time or since they last looked: new sales and auctions on owned and watched cards, followed lots closing, portfolio moves. Returns `checked_at` to pass as `since` next time. |
 

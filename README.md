@@ -133,7 +133,7 @@ Skills: copy the folders in `skills/` to `~/.codex/skills/`.
 | `mark_slab_sold` | Mark an owned slab as sold with `sold_price_usd`, `sold_at` and optional `cost_usd`, venue and notes (agents confirm price & date with you first) |
 | `watch_card` | Watch a card (by card id/URL or slab cert) for new auctions and sales, without adding it to your collection; defaults to any grade and updates in place if you narrow it |
 | `watch_cards` | Watch up to 25 cards at once (e.g. every slab in a photo) |
-| `follow_auction` | Follow one auction lot, the same as hearting it on assetra.co: it shows in your watchlist, with reminders and the current bid before it closes |
+| `follow_auction` | Follow one auction lot, the same as hearting it on assetra.co: it shows in your watchlist, with new-bid alerts (push and Discord, at most every 30 minutes, every change in the final hour) and reminders before it closes |
 | `unwatch_card` / `unfollow_auction` | Stop alerts for a card or a lot |
 
 Alerts are sent by Assetra (push, email or Discord, per your notification settings), not by the chat app.
