@@ -1,9 +1,9 @@
 {
   "name": "assetra",
-  "version": "1.1.0",
-  "description": "Graded trading card prices from Assetra: sold comps, per-grade estimated values with the sales behind them, live auctions and listings, PSA/CGC/BGS cert lookups and set checklists.",
+  "version": "1.2.0",
+  "description": "Graded trading card prices, slab-photo valuation, auction audits, portfolio tracking and watchlist alerts from Assetra (PSA, BGS, CGC, SGC).",
   "author": { "name": "Assetra", "url": "https://assetra.co" },
-  "homepage": "https://assetra.co",
+  "homepage": "https://assetra.co/ai",
   "license": "MIT",
-  "keywords": ["trading cards", "pokemon", "psa", "graded cards", "comps", "prices", "auctions"]
+  "keywords": ["trading cards", "pokemon", "psa", "graded cards", "comps", "prices", "auctions", "portfolio", "mcp"]
 }

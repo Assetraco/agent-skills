@@ -7,7 +7,7 @@ metadata:
   author: assetra
   homepage: https://assetra.co
   mcp: https://assetra.co/mcp
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Pokémon card prices
@@ -38,26 +38,45 @@ Use it for questions such as:
 
 ## Connect
 
-**Preferred: the Assetra MCP server** at `https://assetra.co/mcp` (Streamable HTTP, read-only, no account or key). If your host has it connected, use these tools:
+**Preferred: the Assetra MCP server**
+- **Public read-only:** `https://assetra.co/mcp` (Streamable HTTP, free, no account or API key).
+- **Signed-in personal account (OAuth 2.1):** `https://assetra.co/mcp/account` — includes every public tool plus your collection, sold-item tracking and auction watchlist alerts.
 
-| Tool | Use it for |
-| --- | --- |
-| `search_cards` | Find a card's id from a name, nickname, set, number or year. Shows each printing's recorded-sales count. |
-| `get_card` | One card: values for every grade, or with `grader` + `grade` the tier's estimated value, the exact sales it is built from, population and full sales history. `view`: `history`, `live`, `lots`, `evidence`. |
-| `search_sales` | Sold comps across many cards, filtered by keywords, grader, grade, `set_key`, year, brand, marketplace. |
-| `search_live_listings` | Open auctions (`format: auction`, soonest ending first) and fixed-price listings (`buy_now`). |
-| `lookup_cert` | A PSA/CGC/BGS cert number: the grader's record and the matching Assetra card. |
-| `get_set` | A set's numbered checklist (`set_key`), or the set directory with each set's key. |
-| `read_page` | Any public page: guides, insights, record sales, lot pages, `/methodology`. |
+### How to connect your Assetra account (`/mcp/account`)
 
-**Fallback: HTTPS GET.** Markdown by default; add `output=json` (or send `Accept: application/json`) to the search and cert lookup for JSON with the same fields and links.
+If the user wants to save slabs, mark cards sold, or set auction alerts and account tools are not connected yet, walk them through connecting `https://assetra.co/mcp/account`:
+
+- **claude.ai / Claude Desktop:** Settings -> Connectors -> **Add custom connector** -> URL `https://assetra.co/mcp/account` -> click **Connect** and approve sign-in on Assetra.
+- **Claude Code:** `claude mcp add --transport http assetra-account https://assetra.co/mcp/account` (then run `/mcp` to complete OAuth sign-in).
+- **ChatGPT:** Settings -> Apps & Connectors -> **Add custom connector** -> URL `https://assetra.co/mcp/account` -> choose **OAuth** authentication and sign in to Assetra.
+- **Cursor:** add `"assetra-account": { "url": "https://assetra.co/mcp/account" }` to `.cursor/mcp.json` (or `~/.cursor/mcp.json`) and complete the OAuth sign-in prompt.
+- **Codex:** `codex mcp add assetra-account --url https://assetra.co/mcp/account` (or add `[mcp_servers.assetra_account]` with `url = "https://assetra.co/mcp/account"` in `~/.codex/config.toml`).
+
+Permissions: OAuth grants collection/watchlist read, adding slabs by cert, recording cost/sold details and managing watchlist alerts. It **never** allows permanently deleting slabs or changing account settings. Full visual guide: https://assetra.co/ai#mcp
+
+| Tool | Scope | Use it for |
+| --- | --- | --- |
+| `search_cards` | Public | Find a card's id from a name, nickname, set, number or year. Shows each printing's recorded-sales count. |
+| `get_card` | Public | One card: values for every grade, reference image URL, or with `grader` + `grade` the tier's estimated value, exact sales behind it, population and full sales history. `view`: `history`, `live`, `lots`, `evidence`. |
+| `search_sales` | Public | Sold comps across many cards, filtered by keywords, grader, grade, `set_key`, year, brand, marketplace. |
+| `search_live_listings` | Public | Open auctions (`format: auction`, soonest ending first) and fixed-price listings (`buy_now`). |
+| `lookup_cert` | Public | A PSA/CGC/BGS cert number: grader record, full-size slab photo URL, prior recorded sales of that exact cert, and matched Assetra card. |
+| `get_set` | Public | A set's numbered checklist (`set_key`), or the set directory with each set's key. |
+| `read_page` | Public | Any public page: guides, AI playbooks (`/ai/...`), insights, record sales, lot pages, `/methodology`. |
+| `get_my_collection` | Account | Read the user's owned or sold slabs, total value, cost/gain and weekly market move. |
+| `get_my_watchlist` | Account | Read followed auction lots and watched cards with their grade scopes. |
+| `add_slab_to_collection` | Account | Add a slab by cert number (with optional `cost_usd`, `purchase_date`, `notes`). |
+| `mark_slab_sold` | Account | Mark an owned slab as sold with `sold_price_usd`, `sold_at`, and optional `cost_usd` / `sold_source`. |
+| `watch_card` | Account | Watch a card (by card id/URL or cert) for auction & sale alerts. Omit `grades` to watch all grades; pass `grades` to narrow. |
+
+**Fallback: HTTPS GET.** Markdown by default; add `output=json` (or send `Accept: application/json`) to the search, card, set and cert endpoints for structured JSON with the same fields and links (use `/.well-known/` paths rather than `/api/`).
 
 ```
 GET https://assetra.co/.well-known/search?type=cards&q=Moonbreon         # card name -> ids and canonical URLs
 GET https://assetra.co/.well-known/search?type=comps&q=Charizard&grader=PSA&grade=10
 GET https://assetra.co/.well-known/search?type=live&q=Umbreon&format=auction
 GET https://assetra.co/.well-known/search?type=sets&q=Evolving%20Skies   # set name -> set_key
-GET https://assetra.co/.well-known/cert-lookup?cert=63571961&grader=PSA
+GET https://assetra.co/.well-known/cert-lookup?cert=63571961&grader=PSA  # grader record, photo, cert sales & card
 GET https://assetra.co/comps/{slug}.md                          # card overview, every grade
 GET https://assetra.co/comps/{slug}.md?grader=PSA&grade=10      # one tier: estimate, inputs, ledger
 GET https://assetra.co/comps/{slug}.md?view=live                # open listings for the card
@@ -65,6 +84,12 @@ GET https://assetra.co/sets/{set-key}.md                        # numbered check
 ```
 
 Card slugs end in the card id, so `https://assetra.co/comps/87255.md` redirects to the canonical slug. Full reference: https://assetra.co/search.md
+
+## Workflow playbooks
+
+- [Price a Graded Slab Collection or Trade Lot with AI](https://assetra.co/ai/price-a-graded-collection.md) — Pricing a graded slab collection or trade lot
+- [Pre-Bid Auction Audit Playbook: Comps, Buyer's Premium, Cert Photos & Flags](https://assetra.co/ai/pre-bid-auction-audit.md) — Pre-bid auction audit (comps, BP, certs & flags)
+- [PSA 9 vs PSA 10 & Crossover ROI Playbook with AI](https://assetra.co/ai/psa-9-vs-psa-10-crossover-roi.md) — PSA 9 vs PSA 10 & crossover ROI math
 
 ## Rules
 

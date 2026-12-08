@@ -1,87 +1,152 @@
 # Assetra Agent Skills: Pokémon & Trading Card Market Intelligence
 
-Official [Assetra](https://assetra.co) skills for AI agents. They teach Claude, ChatGPT, Cursor, Codex and any agent that loads [Agent Skills](https://agentskills.io) when and how to answer collectors' questions with real market data: Pokémon card prices, graded card valuations, historical auction sales, grading populations and live auctions.
+Official [Assetra](https://assetra.co) skills and MCP setup guides for AI agents. They teach Claude, ChatGPT, Cursor, Codex and any agent that loads [Agent Skills](https://agentskills.io) how to value graded cards with real market receipts, audit live auctions, scan slab photos, manage an Assetra portfolio, mark cards as sold, and set auction watchlist alerts.
 
-Assetra records completed sales of graded cards (PSA, BGS, CGC, SGC) across eBay, Goldin, Fanatics Collect, Heritage, ALT and more, for Pokémon, One Piece, Magic: The Gathering and Yu-Gi-Oh!. Every price comes with the sales behind it.
+Assetra records completed sales of graded cards (PSA, BGS, CGC, SGC) across eBay, Goldin, Fanatics Collect, Heritage, ALT, SNKRDUNK, Cardova and PokeColor for Pokémon, One Piece, Magic: The Gathering and Yu-Gi-Oh!. Every price comes with the completed sales behind it.
 
 ## Skills
 
 | Skill | Use it when someone asks… |
 | --- | --- |
-| [`pokemon-card-prices`](skills/pokemon-card-prices/SKILL.md) | How much is my Pokémon card worth? PSA 10 vs PSA 9? 1st Edition vs Unlimited? Japanese prices? Pokémon auctions ending soon? |
 | [`trading-card-valuation`](skills/trading-card-valuation/SKILL.md) | What is this graded card or slab worth, in any game? Recent comps, cert lookups, set checklists, record sales. |
+| [`pokemon-card-prices`](skills/pokemon-card-prices/SKILL.md) | How much is my Pokémon card worth? PSA 10 vs PSA 9? 1st Edition vs Unlimited? Japanese prices? Pokémon auctions ending soon? |
+| [`slab-portfolio-and-alerts`](skills/slab-portfolio-and-alerts/SKILL.md) | Price a photo of a slab or stack of slabs, export custom CSV/tables, add slabs to My Collection, mark cards as sold (asking for cost/sold price & date), watch cards for auctions at any grade, or check live auctions from a photo/cert. |
 
-Both use the **Assetra MCP server** at `https://assetra.co/mcp` (read-only, free, no account or API key) and fall back to plain HTTPS when MCP isn't available.
+## Two MCP endpoints
 
-## Install
+| Endpoint | Auth | What it gives your AI |
+| --- | --- | --- |
+| **`https://assetra.co/mcp`** | None (free) | **7 read-only public tools** — card search, per-grade comps & evidence, sold comps feed, live auctions/listings, cert lookup (with grader photo + prior cert sales), set checklists, and public guides/playbooks. |
+| **`https://assetra.co/mcp/account`** | OAuth 2.1 (PKCE) | **All 7 public tools + 5 personal account tools** — read your collection & watchlist, add slabs by cert (with optional cost/date), mark slabs as sold, and watch cards for auction/sale alerts. |
 
-### Any agent (skills CLI)
+> **Account OAuth permissions:** Signing in to `/mcp/account` lets your assistant view your collection & watchlist, add slabs, record purchase cost / mark slabs sold, and set watchlist alerts. It **cannot** permanently delete slabs from your collection, read your email/password, or change account settings. Disconnect any time by removing the connector from your AI client.
 
-```
+## Install & connect
+
+### 1. Install Agent Skills (any agent)
+
+```bash
 npx skills add assetraco/agent-skills
 ```
 
-### Claude Code
+### 2. Connect your AI client (Public `/mcp` or Account `/mcp/account`)
 
-Skills and the MCP server together, as a plugin:
+#### claude.ai and Claude Desktop
+
+1. Open **Settings → Connectors → Add custom connector**.
+2. Enter:
+   - **`https://assetra.co/mcp`** for free read-only market data (no login required), **or**
+   - **`https://assetra.co/mcp/account`** to connect your personal Assetra account via OAuth (click **Connect**, sign in to Assetra, and click **Allow**).
+3. Optional: upload any `SKILL.md` from `skills/` under **Settings → Capabilities → Skills**.
+
+#### Claude Code
+
+Install the skills + public MCP server together as a plugin:
 
 ```
 /plugin marketplace add assetraco/agent-skills
 /plugin install assetra@assetra
 ```
 
-Or the MCP server alone:
+Or add the MCP server(s) directly from the terminal:
 
-```
+```bash
+# Public read-only market data (no account needed)
 claude mcp add --transport http assetra https://assetra.co/mcp
+
+# Personal Assetra account (OAuth: portfolio, mark sold & auction alerts)
+claude mcp add --transport http assetra-account https://assetra.co/mcp/account
 ```
 
-### claude.ai and Claude Desktop
+After adding `assetra-account`, run `/mcp` in Claude Code to complete the browser OAuth sign-in.
 
-Settings → Connectors → **Add custom connector** → URL `https://assetra.co/mcp`.
-To add a skill too, upload its `SKILL.md` under Settings → Capabilities → Skills.
+#### ChatGPT
 
-### ChatGPT
+1. Open **Settings → Apps & Connectors → Advanced → Developer mode** (on eligible plans) and choose **Create / Add custom connector**.
+2. Enter:
+   - **`https://assetra.co/mcp`** with authentication **None** (public market data), **or**
+   - **`https://assetra.co/mcp/account`** with authentication **OAuth** (sign in to your Assetra account to enable portfolio & auction alerts).
+3. Enable the connector in your chat — attach a photo of a slab or stack of slabs to test it immediately.
 
-Settings → Apps & Connectors → Advanced → turn on **Developer mode**, then **Create** a connector with URL `https://assetra.co/mcp` and no authentication.
+#### Cursor
 
-### Cursor
-
-`.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global):
+Add to `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global), then complete the OAuth sign-in prompt if using `assetra-account`:
 
 ```json
-{ "mcpServers": { "assetra": { "url": "https://assetra.co/mcp" } } }
+{
+  "mcpServers": {
+    "assetra": {
+      "url": "https://assetra.co/mcp"
+    },
+    "assetra-account": {
+      "url": "https://assetra.co/mcp/account"
+    }
+  }
+}
 ```
 
-### Codex
+#### Codex
 
-`~/.codex/config.toml`:
+```bash
+# Public read-only market data
+codex mcp add assetra --url https://assetra.co/mcp
+
+# Personal Assetra account (OAuth)
+codex mcp add assetra-account --url https://assetra.co/mcp/account
+```
+
+Or in `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.assetra]
 url = "https://assetra.co/mcp"
+
+[mcp_servers.assetra_account]
+url = "https://assetra.co/mcp/account"
 ```
 
 Skills: copy the folders in `skills/` to `~/.codex/skills/`.
 
 ## MCP tools
 
+### Public tools (`https://assetra.co/mcp` and `/mcp/account`)
+
 | Tool | What it returns |
 | --- | --- |
 | `search_cards` | Card ids for a name, nickname, set, number or year, with each printing's recorded-sales count |
-| `get_card` | A card's value at every grade, or one grade's estimate with the exact sales behind it, population and sales history |
+| `get_card` | A card's value at every grade + reference image URL, or one grade's estimate with the exact sales behind it, population, weekly history, multi-card lots and live listings |
 | `search_sales` | Sold comps across the catalogue, by grade, set, year, game or marketplace |
 | `search_live_listings` | Open auctions (soonest ending first) and fixed-price listings |
-| `lookup_cert` | A PSA, CGC or BGS cert record, linked to the Assetra card and its price |
+| `lookup_cert` | A PSA, CGC or BGS cert record: grader slab photo URL, prior recorded sales of that exact cert, and matched Assetra card |
 | `get_set` | A set's numbered checklist, or the set directory |
-| `read_page` | Guides, record sales, lot pages and methodology as Markdown |
+| `read_page` | Guides, AI playbooks (`/ai/...`), record sales, lot pages and methodology as Markdown |
+
+### Personal account tools (`https://assetra.co/mcp/account` · OAuth)
+
+| Tool | What it does |
+| --- | --- |
+| `get_my_collection` | Read your owned or sold slabs, total portfolio value, cost/gain and weekly market move |
+| `get_my_watchlist` | Read your followed auction lots (ending soonest first) and watched cards with their grade scopes |
+| `add_slab_to_collection` | Add a slab by cert number with optional `cost_usd`, `purchase_date` (`YYYY-MM-DD`) and `notes` |
+| `mark_slab_sold` | Mark an owned slab as sold with `sold_price_usd`, `sold_at` and optional `cost_usd`, venue and notes (agents confirm price & date with you first) |
+| `watch_card` | Watch a card (by card id/URL or slab cert) for auction & sale alerts — defaults to any grade and updates in place if you reply with specific grades |
+
+## AI + Collector Workflow Playbooks
+
+Concrete prompt → MCP tool call → real Assetra output playbooks (each available as HTML and Markdown `.md`):
+
+- [Price a Graded Slab Collection or Trade Lot with AI](https://assetra.co/ai/price-a-graded-collection) ([`.md`](https://assetra.co/ai/price-a-graded-collection.md))
+- [Pre-Bid Auction Audit Playbook: Comps, Buyer's Premium, Cert Photos & Flags](https://assetra.co/ai/pre-bid-auction-audit) ([`.md`](https://assetra.co/ai/pre-bid-auction-audit.md))
+- [PSA 9 vs PSA 10 & Crossover ROI Playbook with AI](https://assetra.co/ai/psa-9-vs-psa-10-crossover-roi) ([`.md`](https://assetra.co/ai/psa-9-vs-psa-10-crossover-roi.md))
+
+Full interactive setup hub: [`https://assetra.co/ai`](https://assetra.co/ai)
 
 ## Without MCP
 
-Everything is also plain HTTPS GET, Markdown by default or JSON with `output=json`:
+Everything public is also plain HTTPS GET, Markdown by default or JSON with `output=json` (or `Accept: application/json`):
 
 - `https://assetra.co/.well-known/search?type=cards&q=moonbreon` (card name to ids), `type=sets`, `type=comps`, `type=live`
-- `https://assetra.co/.well-known/cert-lookup?cert=63571961&grader=PSA`
+- `https://assetra.co/.well-known/cert-lookup?cert=63571961&grader=PSA` (grader record, slab photo, prior cert sales & matched card)
 
 Start at [`https://assetra.co/llms.txt`](https://assetra.co/llms.txt) or [`https://assetra.co/search.md`](https://assetra.co/search.md). Skill discovery index: [`https://assetra.co/.well-known/agent-skills/index.json`](https://assetra.co/.well-known/agent-skills/index.json).
 
@@ -90,7 +155,7 @@ Start at [`https://assetra.co/llms.txt`](https://assetra.co/llms.txt) or [`https
 - All prices are USD. Live auction prices change by the minute.
 - Grades are separate price tiers: a PSA 9 sale is never a PSA 10 price, and BGS 10 Black Label and CGC 10 Pristine sit above a plain 10.
 - Please cite the card's assetra.co URL and the date read.
-- Fair use: tool calls are rate limited per client address.
+- Fair use: tool calls are rate limited per client address (signed-in `/mcp/account` raises cert lookups to 30/min for slab stacks).
 
 The skills' source of truth is assetra.co. `scripts/sync.sh` copies every published skill here and checks each against its published digest.
 
