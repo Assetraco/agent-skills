@@ -17,11 +17,11 @@ Turn photos of graded slabs (PSA, BGS, CGC, SGC) or cert numbers into exact-grad
 ## Workflows
 
 ### 1. Slab or stack photo -> custom dataset & valuation
-1. Read each slab's **grader**, **cert number**, **grade**, and **label text** from the photo. If any cert digit is blurry or glare-obscured, ask the user to confirm those digits before looking up or adding.
-2. Call `lookup_cert` for each slab to get the grader record, full-size slab photo URL, prior recorded sales of that exact cert, and matched Assetra `card` id. If a cert isn't matched yet, fall back to `search_cards` using the label text (year, name, set, number, variety, language).
-3. Call `get_card` (with `grader` and `grade`, or overview for the full price-by-grade table) to retrieve estimates, last sold prices/dates, population, reference image URL and live listings.
+1. Read each slab's **exact label text** (year, card name, set, card number, variety/edition, language), **grader**, **grade**, and **cert number** from the photo. If any cert digit is blurry and the user wants to add/verify by cert, ask them to confirm those digits.
+2. For a stack of **2 to 25 slabs**, call `price_slabs` **once** with every slab's `label`, `grader`, `grade`, optional `cert`, and optional `trade_pct` (e.g. 80 or 85). `price_slabs` checks Assetra's instant cert cache & sales DB first, falls back to label matching without blocking on slow live BGS/CGC scrapes, and returns exact-grade estimates, latest sales, populations and totals in one fast call.
+3. Call `lookup_cert` only for individual slabs that `price_slabs` flagged as unmatched/ambiguous, or when the user specifically wants the official grader slab photo URL or prior cert-number sale history (`lookup_cert` now also returns the exact-grade estimate inline).
 4. Format the output however the user asked (Markdown table, CSV, JSON, trade-lot sheet at 80%/85%, or full per-card dossier).
-5. **Proactive follow-up:** If account tools are connected, offer to add the looked-up slabs to their Assetra portfolio (or watch them for auctions). If on public `/mcp`, mention they can connect `https://assetra.co/mcp/account` to save slabs directly.
+5. **Proactive follow-up:** If account tools are connected, offer to add the looked-up slabs to their Assetra portfolio (`add_slabs_to_collection`) or watch them for auctions (`watch_cards`). If on public `/mcp`, mention they can connect `https://assetra.co/mcp/account` to save slabs directly.
 
 ### 2. Add slabs to portfolio (from photo or certs)
 - Call `add_slab_to_collection` for each confirmed cert number, passing `cost_usd`, `purchase_date` (YYYY-MM-DD) and `notes` whenever the user gave them.
@@ -66,18 +66,19 @@ Permissions: OAuth grants collection/watchlist read, adding slabs by cert, recor
 | --- | --- | --- |
 | `search_cards` | Public | Find a card's id from a name, nickname, set, number or year. Shows each printing's recorded-sales count. |
 | `get_card` | Public | One card: values for every grade, reference image URL, or with `grader` + `grade` the tier's estimated value, exact sales behind it, population and full sales history. `view`: `history`, `live`, `lots`, `evidence`. |
-| `search_sales` | Public | Sold comps across many cards, filtered by keywords, grader, grade, `set_key`, year, brand, marketplace. |
-| `search_live_listings` | Public | Open auctions (`format: auction`, soonest ending first) and fixed-price listings (`buy_now`). |
-| `lookup_cert` | Public | A PSA/CGC/BGS cert number: grader record, full-size slab photo URL, prior recorded sales of that exact cert, and matched Assetra card. |
+| `search_sales` | Public | Sold comps across many cards, sorted by `date_price` (default), `price_desc` (highest), `price_asc` or `newest`, filtered by keywords, grader, grade, `set_key`, year, brand, marketplace, format, language, price range or date window. |
+| `search_live_listings` | Public | Open auctions (`format: auction`) and fixed-price listings (`buy_now`), sorted by `ending_soon`, `price_high` (highest bid/price), `delta_low` (best value under comps), `most_bids`, `price_low` or `newest`, plus `ends_within_hours`, `deal`, `min_value`/`max_value`, `pop_max`, `autograph` and `mba`. |
+| `price_slabs` | Public | Fast batch pricing for 1–25 slabs in one call using label text + optional cert (cache/DB only, never blocks on slow live grader scrapes). Returns exact-grade estimates, latest sales, pop & trade totals. |
+| `lookup_cert` | Public | Live PSA/CGC/BGS cert lookup: grader record, full-size slab photo URL, prior recorded sales of that exact cert, matched Assetra card & exact-grade estimate inline. |
 | `get_set` | Public | A set's numbered checklist (`set_key`), or the set directory with each set's key. |
 | `read_page` | Public | Any public page: guides, AI playbooks (`/ai/...`), insights, record sales, lot pages, `/methodology`. |
-| `get_my_collection` | Account | Read the user's owned or sold slabs, total value, cost/gain and weekly market move. |
-| `get_my_watchlist` | Account | Read followed auction lots and watched cards with their grade scopes. |
-| `add_slab_to_collection` | Account | Add a slab by cert number (with optional `cost_usd`, `purchase_date`, `notes`). |
-| `mark_slab_sold` | Account | Mark an owned slab as sold with `sold_price_usd`, `sold_at`, and optional `cost_usd` / `sold_source`. |
-| `watch_card` | Account | Watch a card (by card id/URL or cert) for auction & sale alerts. Omit `grades` to watch all grades; pass `grades` to narrow. |
-| `watch_cards` / `add_slabs_to_collection` | Account | The same for up to 25 items in one call (a photographed stack). `add_slab(s)_to_collection` also takes `watch: true`. |
-| `follow_auction` | Account | Follow one auction lot (the heart on a lot page): it shows in their watchlist on assetra.co, with new-bid alerts (push and Discord, at most every 30 min, every change in the final hour) and closing reminders. |
+| `get_my_collection` | Account | Read owned or sold slabs, total value, cost/gain and weekly move, with full sorts (`value`, `value_low`, `gain`, `gain_low`, `cost`, `cost_low`, `change`, `latest`) and filters (`grader`, `grade_min`/`grade_max`, `year_min`/`year_max`, `cost_not_set`, `unpriced_only`). |
+| `get_my_watchlist` | Account | Read followed auction lots (`ending_soon`, `bid_high`, `newest`; live or ended) and watched cards, with keyword, grader, grade and year filters. |
+| `add_slab_to_collection` | Account | Add a slab by cert number (with optional `cost_usd`, `purchase_date`, `notes`) and return its exact-grade estimate inline. |
+| `update_slab` | Account | Update `cost_usd`, `purchase_date`, `purchase_source`, `notes`, `sale_state`, `asking_price_usd` or visibility on a slab already in My Collection. |
+| `mark_slab_sold` / `mark_slabs_sold` | Account | Mark one or up to 25 owned slabs as sold with `sold_price_usd`, `sold_at`, and optional `cost_usd` / `sold_source` (confirm prices & dates first). |
+| `watch_card` / `watch_cards` | Account | Watch one or up to 25 cards (by card id/URL or cert) with per-card or shared `grades` (omit for all grades). `add_slabs_to_collection` adds up to 25 slabs in one call. |
+| `follow_auction` / `follow_auctions` | Account | Follow one or up to 25 live auction lots for new-bid alerts (push and Discord) and closing reminders. |
 | `unwatch_card` / `unfollow_auction` | Account | Stop alerts for a card or a lot when the user asks. |
 | `get_updates` | Account | What's new since a time or since they last looked: new sales and auctions on owned and watched cards, followed lots closing, portfolio moves. Returns `checked_at` to pass as `since` next time. |
 
@@ -104,7 +105,7 @@ GET https://assetra.co/comps/{slug}.md?view=live                # open listings 
 GET https://assetra.co/sets/{set-key}.md                        # numbered checklist
 ```
 
-Card slugs end in the card id, so `https://assetra.co/comps/87255.md` redirects to the canonical slug. Full reference: https://assetra.co/search.md
+Card slugs end in the card id, so `https://assetra.co/comps/87255.md` redirects to the canonical slug. Full reference: https://assetra.co/search.md · OpenAPI 3.1 spec: https://assetra.co/openapi.json
 
 ## Workflow playbooks
 

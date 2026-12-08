@@ -132,11 +132,11 @@ Skills: copy the folders in `skills/` to `~/.codex/skills/`.
 | --- | --- |
 | `search_cards` | Card ids for a name, nickname, set, number or year, with each printing's recorded-sales count |
 | `get_card` | A card's value at every grade + reference image URL, or one grade's estimate with the exact sales behind it, population, weekly history, multi-card lots and live listings |
-| `search_sales` | Sold comps across the catalogue, by grade, set, year, game, marketplace, format, value range, date window, or sort (`latest`, `highest`, `lowest`, `relevant`) |
-| `search_live_listings` | Open auctions and fixed-price listings, sorted by `ending_soon`, `bid_high`, `bid_low`, `newest`, `most_bids`, or `deal` with value, pop, closing-window and tag filters |
+| `search_sales` | Sold comps across the catalogue, by grade, set, year, game, marketplace, format, value range, date window, or sort (`date_price`, `price_desc`, `price_asc`, `newest`) |
+| `search_live_listings` | Open auctions and fixed-price listings, sorted by `ending_soon`, `price_high`, `price_low`, `delta_low`, `most_bids`, or `newest` with value, pop, closing-window and tag filters |
 | `price_slabs` | Fast batch pricing for 1–25 slabs in one call using label text + optional cert (cache/DB only, never blocks on slow live grader scrapes) |
 | `lookup_cert` | Live PSA, CGC or BGS cert lookup: grader slab photo URL, prior recorded sales of that exact cert, matched Assetra card, and exact-grade estimate inline |
-| `get_set` | A set's numbered checklist, or the set directory sorted by `sales`, `volume`, `cards`, `avg_price`, `newest`, `oldest`, or `name` (plus `view: "specs"`) |
+| `get_set` | A set's numbered checklist, or the set directory sorted by `market_cap`, `latest_sale`, `cards`, `clusters`, `population`, `name`, or `year` (plus `view: "specs"`) |
 | `read_page` | Guides, AI playbooks (`/ai/...`), record sales, lot pages and methodology as Markdown |
 
 ### Personal account tools (`https://assetra.co/mcp/account` · OAuth)
