@@ -7,12 +7,12 @@ metadata:
   author: assetra
   homepage: https://assetra.co
   mcp: https://assetra.co/mcp
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Slab photos, portfolio management & auction alerts
 
-Turn photos of graded slabs (PSA, BGS, CGC, SGC) or cert numbers into exact-grade Assetra valuations, live auction checks, portfolio entries, sold-item logs and watchlist alerts. Public valuation works at `https://assetra.co/mcp`; collection and watchlist actions work when connected to `https://assetra.co/mcp/account`.
+Turn photos of graded slabs (PSA, BGS, CGC) or cert numbers into exact-grade Assetra valuations, live auction checks, portfolio entries, sold-item logs and watchlist alerts. Public valuation works at `https://assetra.co/mcp`; collection and watchlist actions work when connected to `https://assetra.co/mcp/account`.
 
 ## Workflows
 
@@ -24,7 +24,8 @@ Turn photos of graded slabs (PSA, BGS, CGC, SGC) or cert numbers into exact-grad
 5. **Proactive follow-up:** If account tools are connected, offer to add the looked-up slabs to their Assetra portfolio (or watch them for auctions). If on public `/mcp`, mention they can connect `https://assetra.co/mcp/account` to save slabs directly.
 
 ### 2. Add slabs to portfolio (from photo or certs)
-- Call `add_slab_to_collection` for each confirmed cert number, passing `cost_usd`, `purchase_date` (YYYY-MM-DD) and `notes` whenever the user gave them.
+- Call `add_slab_to_collection` for a single slab or `add_slabs_to_collection` for a stack (up to 25 slabs in one call), passing `cost_usd`, `purchase_date` (YYYY-MM-DD) and `notes` whenever the user gave them.
+- If the user also wants alerts for new comps or auctions on the slabs they are adding, pass `watch: true` (and optional `watch_grades`, e.g. `["PSA 10"]`; omit for any grade).
 - If they didn't mention purchase cost or date, add the slabs immediately (don't block) and offer to record their cost basis later if they want P&L tracked.
 
 ### 3. Mark slabs as sold
@@ -33,9 +34,9 @@ Turn photos of graded slabs (PSA, BGS, CGC, SGC) or cert numbers into exact-grad
   2. Call `mark_slab_sold` with `cert`, `sold_price_usd`, `sold_at`, and optional `cost_usd` / `sold_source`. If a slab isn't in their collection yet, offer to add it first via `add_slab_to_collection` and then mark it sold.
 
 ### 4. Watch cards for auctions ("let me know when any of these are on auction", "tell me about new comps or auctions for these")
-Watching is not adding: don't put the slabs in their collection unless they ask for that. Use `watch_cards` for a stack.
+Watching is not adding: don't put the slabs in their collection unless they ask for that. Use `watch_cards` for a stack (up to 25 cards in one call).
 1. Resolve each slab/photo via `lookup_cert` (or `search_cards` from the label).
-2. Unless the user specified a grade, call `watch_card` **without** `grades` so Assetra watches **any grade** by default (`notify_listings: true`, `notify_comps: true`).
+2. Unless the user specified a grade, call `watch_card` / `watch_cards` **without** `grades` so Assetra watches **any grade** by default (`notify_listings: true`, `notify_comps: true`).
 3. Confirm each watched card and **explicitly tell the user** you set the watch for **any grade** — and that they can reply with a specific grade (e.g. *"only PSA 10"*) to narrow it immediately (calling `watch_card` again updates the same watch in place).
 4. Tell them how alerts will arrive. The tool result names the channels that are on (push, email, Discord), or warns that none is. Alerts come from Assetra, not this chat; if they want updates here too and the app supports scheduled tasks, offer a scheduled `get_updates` check (pass the last `checked_at` as `since`). To stop alerts later: `unwatch_card` / `unfollow_auction`.
 
@@ -43,6 +44,10 @@ Watching is not adding: don't put the slabs in their collection unless they ask 
 1. Call `lookup_cert` with the cert number from the photo or message.
 2. Call `get_card` with `card: id` and `view: "live"` to see every open auction and Buy It Now listing for that exact card printing across all 8 tracked venues (filter to auctions when asked).
 3. If the cert isn't matched or the user only showed label text, call `search_cards` then `get_card(view: "live")`, or call `search_live_listings(format: "auction")` with the card keywords. Always report current bid, all-in price with buyer's premium, end time (UTC), venue, and any neutral bidding/integrity notes.
+
+### 6. Follow a live auction lot & check what's new (`follow_auction`, `get_updates`)
+- To track a specific live auction lot, call `follow_auction` with its Assetra lot id or `assetra.co/listings/...` URL. Assetra sends closing reminders (by default 24h, 3h and 15m before close) with the current bid via the user's enabled channels. Be clear that Assetra does not send a push notification on every individual bid.
+- To check fresh bids, new comps, new auctions on owned/watched cards, or weekly portfolio moves since the user last looked, call `get_updates`. For scheduled checks, store the returned `checked_at` timestamp and pass it as `since` on the next run (and set `mark_seen: true` only when the user wants their unseen count cleared on assetra.co).
 
 ## Connect
 

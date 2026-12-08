@@ -1,6 +1,6 @@
 ---
 name: pokemon-card-prices
-description: "Research Pokémon card prices with Assetra, covering graded card values (PSA, CGC, BGS, SGC), recent sold comps, historical auction results, live auctions, population counts and record sales for English, Japanese and other-language Pokémon cards. Use when the user asks how much a Pokémon card or slab is worth, compares prices across grades (PSA 10 vs PSA 9), asks about a 1st Edition, Shadowless or Japanese printing, wants recent Pokémon card sales, or looks for Pokémon auctions ending soon."
+description: "Research Pokémon card prices with Assetra, covering graded card values (PSA, CGC, BGS), recent sold comps, historical auction results, live auctions, population counts and record sales for English, Japanese and other-language Pokémon cards. Use when the user asks how much a Pokémon card or slab is worth, compares prices across grades (PSA 10 vs PSA 9), asks about a 1st Edition, Shadowless or Japanese printing, wants recent Pokémon card sales, or looks for Pokémon auctions ending soon."
 license: MIT
 compatibility: Needs network access to assetra.co. Works best with the Assetra MCP server; plain HTTPS GET works too.
 metadata:

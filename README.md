@@ -2,7 +2,7 @@
 
 Official [Assetra](https://assetra.co) skills and MCP setup guides for AI agents. They teach Claude, ChatGPT, Cursor, Codex and any agent that loads [Agent Skills](https://agentskills.io) how to value graded cards with real market receipts, audit live auctions, scan slab photos, manage an Assetra portfolio, mark cards as sold, and set auction watchlist alerts.
 
-Assetra records completed sales of graded cards (PSA, BGS, CGC, SGC) across eBay, Goldin, Fanatics Collect, Heritage, ALT, SNKRDUNK, Cardova and PokeColor for Pokémon, One Piece, Magic: The Gathering and Yu-Gi-Oh!. Every price comes with the completed sales behind it.
+Assetra records completed sales of graded cards (PSA, BGS, CGC) across eBay, Goldin, Fanatics Collect, Heritage, ALT, SNKRDUNK, Cardova and PokeColor for Pokémon, One Piece, Magic: The Gathering and Yu-Gi-Oh!. Every price comes with the completed sales behind it.
 
 ## Skills
 
@@ -17,7 +17,7 @@ Assetra records completed sales of graded cards (PSA, BGS, CGC, SGC) across eBay
 | Endpoint | Auth | What it gives your AI |
 | --- | --- | --- |
 | **`https://assetra.co/mcp`** | None (free) | **7 read-only public tools** — card search, per-grade comps & evidence, sold comps feed, live auctions/listings, cert lookup (with grader photo + prior cert sales), set checklists, and public guides/playbooks. |
-| **`https://assetra.co/mcp/account`** | OAuth 2.1 (PKCE) | **All 7 public tools + 5 personal account tools** — read your collection & watchlist, add slabs by cert (with optional cost/date), mark slabs as sold, and watch cards for auction/sale alerts. |
+| **`https://assetra.co/mcp/account`** | OAuth 2.1 (PKCE) | **All 7 public tools + 11 personal account tools (18 total)** — read your collection & watchlist, batch add/watch up to 25 slabs by cert, mark slabs as sold, follow auction lots for closing reminders, and poll unseen changes via `get_updates`. |
 
 > **Account OAuth permissions:** Signing in to `/mcp/account` lets your assistant view your collection & watchlist, add slabs, record purchase cost / mark slabs sold, and set watchlist alerts. It **cannot** permanently delete slabs from your collection, read your email/password, or change account settings. Disconnect any time by removing the connector from your AI client.
 

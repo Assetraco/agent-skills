@@ -12,7 +12,7 @@ metadata:
 
 # Graded trading card valuation
 
-Assetra records completed sales of graded cards (PSA, BGS, CGC, SGC) from eBay, Goldin, Fanatics Collect, Heritage, ALT and other venues, and tracks open auctions and fixed-price listings, for Pokémon, One Piece, Magic: The Gathering and Yu-Gi-Oh!. Every price is in USD and comes with the sales behind it and links to the original listings. No account or API key is needed.
+Assetra records completed sales of graded cards (PSA, BGS, CGC) from eBay, Goldin, Fanatics Collect, Heritage, ALT and other venues, and tracks open auctions and fixed-price listings, for Pokémon, One Piece, Magic: The Gathering and Yu-Gi-Oh!. Every price is in USD and comes with the sales behind it and links to the original listings. No account or API key is needed.
 
 Use it for questions such as:
 
