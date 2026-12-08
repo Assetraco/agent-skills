@@ -26,6 +26,20 @@ Assetra records completed sales of graded cards (PSA, BGS, CGC) across eBay, Gol
 
 ## Install & connect
 
+### 0. One-line agent setup (Claude Code, Cursor & Codex)
+
+Send this prompt directly in your agent's chat — it reads [`https://assetra.co/llms.txt`](https://assetra.co/llms.txt), configures the MCP server, installs all 6 Agent Skills, and runs a quick verification check (no API key needed):
+
+```text
+Set up Assetra: https://assetra.co/llms.txt
+```
+
+Want portfolio, sold-item tracking & auction alerts via OAuth? Send:
+
+```text
+Set up Assetra with my account: https://assetra.co/llms.txt
+```
+
 ### 1. Install Agent Skills (any agent)
 
 ```bash
