@@ -145,6 +145,8 @@ Concrete prompt → MCP tool call → real Assetra output playbooks (each availa
 - [Price a Graded Slab Collection or Trade Lot with AI](https://assetra.co/ai/price-a-graded-collection) ([`.md`](https://assetra.co/ai/price-a-graded-collection.md))
 - [Pre-Bid Auction Audit Playbook: Comps, Buyer's Premium, Cert Photos & Flags](https://assetra.co/ai/pre-bid-auction-audit) ([`.md`](https://assetra.co/ai/pre-bid-auction-audit.md))
 - [PSA 9 vs PSA 10 & Crossover ROI Playbook with AI](https://assetra.co/ai/psa-9-vs-psa-10-crossover-roi) ([`.md`](https://assetra.co/ai/psa-9-vs-psa-10-crossover-roi.md))
+- [Automated Portfolio & Auction Digests with AI (`get_updates` & `follow_auction`)](https://assetra.co/ai/automated-portfolio-and-auction-digests) ([`.md`](https://assetra.co/ai/automated-portfolio-and-auction-digests.md))
+- [PSA, BGS & CGC Cert Lookup + Sale History with Claude, ChatGPT or HTTPS](https://assetra.co/ai/cert-lookup-and-sale-history-with-ai) ([`.md`](https://assetra.co/ai/cert-lookup-and-sale-history-with-ai.md))
 
 Full interactive setup hub: [`https://assetra.co/ai`](https://assetra.co/ai)
 
