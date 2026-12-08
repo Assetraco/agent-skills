@@ -63,6 +63,10 @@ Permissions: OAuth grants collection/watchlist read, adding slabs by cert, recor
 | `add_slab_to_collection` | Account | Add a slab by cert number (with optional `cost_usd`, `purchase_date`, `notes`). |
 | `mark_slab_sold` | Account | Mark an owned slab as sold with `sold_price_usd`, `sold_at`, and optional `cost_usd` / `sold_source`. |
 | `watch_card` | Account | Watch a card (by card id/URL or cert) for auction & sale alerts. Omit `grades` to watch all grades; pass `grades` to narrow. |
+| `watch_cards` / `add_slabs_to_collection` | Account | The same for up to 25 items in one call (a photographed stack). `add_slab(s)_to_collection` also takes `watch: true`. |
+| `follow_auction` | Account | Follow one auction lot (the heart on a lot page): it shows in their watchlist on assetra.co, with reminders and the current bid before it closes. |
+| `unwatch_card` / `unfollow_auction` | Account | Stop alerts for a card or a lot when the user asks. |
+| `get_updates` | Account | What's new since a time or since they last looked: new sales and auctions on owned and watched cards, followed lots closing, portfolio moves. Returns `checked_at` to pass as `since` next time. |
 
 **Which section answers what.** Assetra's navigation has four sections; use the same names when you point a user to one:
 

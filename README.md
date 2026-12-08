@@ -127,9 +127,16 @@ Skills: copy the folders in `skills/` to `~/.codex/skills/`.
 | --- | --- |
 | `get_my_collection` | Read your owned or sold slabs, total portfolio value, cost/gain and weekly market move |
 | `get_my_watchlist` | Read your followed auction lots (ending soonest first) and watched cards with their grade scopes |
-| `add_slab_to_collection` | Add a slab by cert number with optional `cost_usd`, `purchase_date` (`YYYY-MM-DD`) and `notes` |
+| `get_updates` | What's new since you last looked (or since a time): new sales and auctions on cards you own or watch, followed lots closing, portfolio moves; returns a cursor for scheduled checks |
+| `add_slab_to_collection` | Add a slab by cert number with optional `cost_usd`, `purchase_date` (`YYYY-MM-DD`) and `notes`; `watch: true` also watches the card |
+| `add_slabs_to_collection` | The same for a stack: up to 25 slabs in one call |
 | `mark_slab_sold` | Mark an owned slab as sold with `sold_price_usd`, `sold_at` and optional `cost_usd`, venue and notes (agents confirm price & date with you first) |
-| `watch_card` | Watch a card (by card id/URL or slab cert) for auction & sale alerts — defaults to any grade and updates in place if you reply with specific grades |
+| `watch_card` | Watch a card (by card id/URL or slab cert) for new auctions and sales, without adding it to your collection; defaults to any grade and updates in place if you narrow it |
+| `watch_cards` | Watch up to 25 cards at once (e.g. every slab in a photo) |
+| `follow_auction` | Follow one auction lot, the same as hearting it on assetra.co: it shows in your watchlist, with reminders and the current bid before it closes |
+| `unwatch_card` / `unfollow_auction` | Stop alerts for a card or a lot |
+
+Alerts are sent by Assetra (push, email or Discord, per your notification settings), not by the chat app.
 
 ## AI + Collector Workflow Playbooks
 

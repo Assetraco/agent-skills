@@ -32,10 +32,12 @@ Turn photos of graded slabs (PSA, BGS, CGC, SGC) or cert numbers into exact-grad
   1. Check what details they already gave. If **sold price**, **date sold**, or **original cost price** (when missing from their collection) weren't provided, **ask for those details first** — never invent numbers or dates.
   2. Call `mark_slab_sold` with `cert`, `sold_price_usd`, `sold_at`, and optional `cost_usd` / `sold_source`. If a slab isn't in their collection yet, offer to add it first via `add_slab_to_collection` and then mark it sold.
 
-### 4. Watch cards for auctions ("let me know when any of these are on auction")
+### 4. Watch cards for auctions ("let me know when any of these are on auction", "tell me about new comps or auctions for these")
+Watching is not adding: don't put the slabs in their collection unless they ask for that. Use `watch_cards` for a stack.
 1. Resolve each slab/photo via `lookup_cert` (or `search_cards` from the label).
 2. Unless the user specified a grade, call `watch_card` **without** `grades` so Assetra watches **any grade** by default (`notify_listings: true`, `notify_comps: true`).
 3. Confirm each watched card and **explicitly tell the user** you set the watch for **any grade** — and that they can reply with a specific grade (e.g. *"only PSA 10"*) to narrow it immediately (calling `watch_card` again updates the same watch in place).
+4. Tell them how alerts will arrive. The tool result names the channels that are on (push, email, Discord), or warns that none is. Alerts come from Assetra, not this chat; if they want updates here too and the app supports scheduled tasks, offer a scheduled `get_updates` check (pass the last `checked_at` as `since`). To stop alerts later: `unwatch_card` / `unfollow_auction`.
 
 ### 5. Search live auctions from a photo or cert number
 1. Call `lookup_cert` with the cert number from the photo or message.
@@ -74,6 +76,10 @@ Permissions: OAuth grants collection/watchlist read, adding slabs by cert, recor
 | `add_slab_to_collection` | Account | Add a slab by cert number (with optional `cost_usd`, `purchase_date`, `notes`). |
 | `mark_slab_sold` | Account | Mark an owned slab as sold with `sold_price_usd`, `sold_at`, and optional `cost_usd` / `sold_source`. |
 | `watch_card` | Account | Watch a card (by card id/URL or cert) for auction & sale alerts. Omit `grades` to watch all grades; pass `grades` to narrow. |
+| `watch_cards` / `add_slabs_to_collection` | Account | The same for up to 25 items in one call (a photographed stack). `add_slab(s)_to_collection` also takes `watch: true`. |
+| `follow_auction` | Account | Follow one auction lot (the heart on a lot page): it shows in their watchlist on assetra.co, with reminders and the current bid before it closes. |
+| `unwatch_card` / `unfollow_auction` | Account | Stop alerts for a card or a lot when the user asks. |
+| `get_updates` | Account | What's new since a time or since they last looked: new sales and auctions on owned and watched cards, followed lots closing, portfolio moves. Returns `checked_at` to pass as `since` next time. |
 
 **Which section answers what.** Assetra's navigation has four sections; use the same names when you point a user to one:
 
