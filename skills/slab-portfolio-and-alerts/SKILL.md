@@ -75,6 +75,15 @@ Permissions: OAuth grants collection/watchlist read, adding slabs by cert, recor
 | `mark_slab_sold` | Account | Mark an owned slab as sold with `sold_price_usd`, `sold_at`, and optional `cost_usd` / `sold_source`. |
 | `watch_card` | Account | Watch a card (by card id/URL or cert) for auction & sale alerts. Omit `grades` to watch all grades; pass `grades` to narrow. |
 
+**Which section answers what.** Assetra's navigation has four sections; use the same names when you point a user to one:
+
+| Section | Page | Answers | Tool |
+| --- | --- | --- | --- |
+| Live Listings | https://assetra.co/live | What can I buy now, at auction or at a fixed price? | `search_live_listings` |
+| Comps | https://assetra.co/comps | What has this card sold for, in this grade? | `search_sales` (one exact card: `get_card`) |
+| Market Data | https://assetra.co/market-report | How is the market performing, and what moved? | `read_page("/market-report")` |
+| News & Insights | https://assetra.co/insights | What is happening in the hobby, and why does it matter? | `read_page("/insights")` |
+
 **Fallback: HTTPS GET.** Markdown by default; add `output=json` (or send `Accept: application/json`) to the search, card, set and cert endpoints for structured JSON with the same fields and links (use `/.well-known/` paths rather than `/api/`).
 
 ```
