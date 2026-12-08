@@ -19,8 +19,8 @@ Assetra records completed sales of graded cards (PSA, BGS, CGC) across eBay, Gol
 
 | Endpoint | Auth | What it gives your AI |
 | --- | --- | --- |
-| **`https://assetra.co/mcp`** | None (free) | **7 read-only public tools** — card search, per-grade comps & evidence, sold comps feed, live auctions/listings, cert lookup (with grader photo + prior cert sales), set checklists, and public guides/playbooks. |
-| **`https://assetra.co/mcp/account`** | OAuth 2.1 (PKCE) | **All 7 public tools + 11 personal account tools (18 total)** — read your collection & watchlist, batch add/watch up to 25 slabs by cert, mark slabs as sold, follow auction lots for closing reminders, and poll unseen changes via `get_updates`. |
+| **`https://assetra.co/mcp`** | None (free) | **8 read-only public tools** — card search, per-grade comps & evidence, sold comps feed, live auctions/listings, fast batch `price_slabs` (up to 25 slabs by label + cached cert), live cert lookup (with grader photo, prior cert sales & exact-grade estimate), set checklists, and public guides/playbooks. |
+| **`https://assetra.co/mcp/account`** | OAuth 2.1 (PKCE) | **All 8 public tools + 11 personal account tools (19 total)** — read your collection & watchlist, batch add/watch up to 25 slabs by cert, mark slabs as sold, follow auction lots for closing reminders, and poll unseen changes via `get_updates`. |
 
 > **Account OAuth permissions:** Signing in to `/mcp/account` lets your assistant view your collection & watchlist, add slabs, record purchase cost / mark slabs sold, and set watchlist alerts. It **cannot** permanently delete slabs from your collection, read your email/password, or change account settings. Disconnect any time by removing the connector from your AI client.
 
@@ -134,7 +134,8 @@ Skills: copy the folders in `skills/` to `~/.codex/skills/`.
 | `get_card` | A card's value at every grade + reference image URL, or one grade's estimate with the exact sales behind it, population, weekly history, multi-card lots and live listings |
 | `search_sales` | Sold comps across the catalogue, by grade, set, year, game or marketplace |
 | `search_live_listings` | Open auctions (soonest ending first) and fixed-price listings |
-| `lookup_cert` | A PSA, CGC or BGS cert record: grader slab photo URL, prior recorded sales of that exact cert, and matched Assetra card |
+| `price_slabs` | Fast batch pricing for 1–25 slabs in one call using label text + optional cert (cache/DB only, never blocks on slow live grader scrapes) |
+| `lookup_cert` | Live PSA, CGC or BGS cert lookup: grader slab photo URL, prior recorded sales of that exact cert, matched Assetra card, and exact-grade estimate inline |
 | `get_set` | A set's numbered checklist, or the set directory |
 | `read_page` | Guides, AI playbooks (`/ai/...`), record sales, lot pages and methodology as Markdown |
 
