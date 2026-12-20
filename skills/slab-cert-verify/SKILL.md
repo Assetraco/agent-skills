@@ -7,10 +7,10 @@ metadata:
   author: assetra
   homepage: https://assetra.co
   mcp: https://assetra.co/mcp
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
-# PSA, CGC, BGS & TAG cert verification, with sale history for PSA, CGC & BGS
+# PSA, CGC, BGS & TAG cert verification and cert sale history
 
 Look up any PSA, CGC, BGS or TAG certification number through Assetra to verify the grader's official record and inspect the full-size slab scan. Also check whether that exact cert has sold before across 8 marketplaces, and pull exact-grade comps for the matched card printing.
 
