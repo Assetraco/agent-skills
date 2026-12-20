@@ -1,8 +1,8 @@
 # Assetra Agent Skills: Pokémon & Trading Card Market Intelligence
 
-Official [Assetra for AI](https://assetra.co/ai) skills, MCP setup guides, and OpenAPI reference for AI agents ([assetra.co/ai](https://assetra.co/ai) · [assetra.co](https://assetra.co)). They teach Claude, ChatGPT, Cursor, Codex and any agent that loads [Agent Skills](https://agentskills.io) how to value graded cards with real market receipts, audit live auctions, verify PSA/BGS/CGC cert numbers, price One Piece & Pokémon slabs, scan slab photos, manage an Assetra portfolio, mark cards as sold, and set auction watchlist alerts.
+Official [Assetra for AI](https://assetra.co/ai) skills, MCP setup guides, and OpenAPI reference for AI agents ([assetra.co/ai](https://assetra.co/ai) · [assetra.co](https://assetra.co)). They teach Claude, ChatGPT, Cursor, Codex and any agent that loads [Agent Skills](https://agentskills.io) how to value graded cards with real market receipts, audit live auctions, verify PSA/BGS/CGC/TAG cert numbers, price One Piece & Pokémon slabs, scan slab photos, manage an Assetra portfolio, mark cards as sold, and set auction watchlist alerts.
 
-Assetra records completed sales of graded cards (PSA, BGS, CGC) across eBay, Goldin, Fanatics Collect, Heritage, ALT, SNKRDUNK, Cardova and PokeColor for Pokémon, One Piece, Magic: The Gathering and Yu-Gi-Oh!. Every price comes with the completed sales behind it.
+Assetra records completed sales of graded cards (PSA, BGS, CGC, TAG) across eBay, Goldin, Fanatics Collect, Heritage, ALT, SNKRDUNK, Cardova and PokeColor for Pokémon, One Piece, Magic: The Gathering and Yu-Gi-Oh!. Every price comes with the completed sales behind it.
 
 ## Skills
 
@@ -12,7 +12,7 @@ Assetra records completed sales of graded cards (PSA, BGS, CGC) across eBay, Gol
 | [`pokemon-card-prices`](skills/pokemon-card-prices/SKILL.md) | How much is my Pokémon card worth? PSA 10 vs PSA 9? 1st Edition vs Unlimited? Japanese prices? Pokémon auctions ending soon? |
 | [`one-piece-card-prices`](skills/one-piece-card-prices/SKILL.md) | How much is a One Piece Manga Rare, Leader Alt Art or SP worth? English vs Japanese comps? PSA 10 vs BGS 10 Black Label or CGC Pristine 10? |
 | [`slab-auction-hunter`](skills/slab-auction-hunter/SKILL.md) | Find under-comp graded auctions ending soon across 8 venues, compute max hammer bid with buyer's premium, review neutral bidding/integrity notes, and follow lots. |
-| [`slab-cert-verify`](skills/slab-cert-verify/SKILL.md) | Verify a PSA, CGC or BGS cert number, pull the full-size grader slab photo, inspect prior recorded sales of that exact cert, and check matched card comps. |
+| [`slab-cert-verify`](skills/slab-cert-verify/SKILL.md) | Verify a PSA, CGC, BGS or TAG cert number, pull the full-size grader slab photo, inspect prior recorded sales of that exact cert, and check matched card comps. |
 | [`slab-portfolio-and-alerts`](skills/slab-portfolio-and-alerts/SKILL.md) | Price a photo of a slab or stack of slabs, export custom CSV/tables, add slabs to My Collection, mark cards as sold (asking for cost/sold price & date), watch cards for auctions at any grade, or check live auctions from a photo/cert. |
 
 ## Two MCP endpoints
@@ -79,11 +79,11 @@ After adding `assetra-account`, run `/mcp` in Claude Code to complete the browse
 
 #### ChatGPT
 
-1. Open **Settings → Apps & Connectors → Advanced → Developer mode** (on eligible plans) and choose **Create / Add custom connector**.
-2. Enter:
+1. In ChatGPT on the web, open **Plugins → + → Add custom MCP server**.
+2. Under Connection, enter:
    - **`https://assetra.co/mcp`** with authentication **None** (public market data), **or**
    - **`https://assetra.co/mcp/account`** with authentication **OAuth** (sign in to your Assetra account to enable portfolio & auction alerts).
-3. Enable the connector in your chat — attach a photo of a slab or stack of slabs to test it immediately.
+3. Choose **Create as a plugin**, then use it in your chat: attach a photo of a slab or stack of slabs to test it immediately.
 
 #### Cursor
 
@@ -135,7 +135,7 @@ Skills: copy the folders in `skills/` to `~/.codex/skills/`.
 | `search_sales` | Sold comps across the catalogue, by grade, set, year, game, marketplace, format, value range, date window, or sort (`date_price`, `price_desc`, `price_asc`, `newest`) |
 | `search_live_listings` | Open auctions and fixed-price listings, sorted by `ending_soon`, `price_high`, `price_low`, `delta_low`, `most_bids`, or `newest` with value, pop, closing-window and tag filters |
 | `price_slabs` | Fast batch pricing for 1–25 slabs in one call using label text + optional cert (cache/DB only, never blocks on slow live grader scrapes) |
-| `lookup_cert` | Live PSA, CGC or BGS cert lookup: grader slab photo URL, prior recorded sales of that exact cert, matched Assetra card, and exact-grade estimate inline |
+| `lookup_cert` | Live PSA, CGC, BGS or TAG cert lookup: grader slab photo URL, prior recorded sales of that exact cert, matched Assetra card, and exact-grade estimate inline |
 | `get_set` | A set's numbered checklist, or the set directory sorted by `market_cap`, `latest_sale`, `cards`, `clusters`, `population`, `name`, or `year` (plus `view: "specs"`) |
 | `read_page` | Guides, AI playbooks (`/ai/...`), record sales, lot pages and methodology as Markdown |
 

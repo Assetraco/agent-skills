@@ -7,7 +7,7 @@ metadata:
   author: assetra
   homepage: https://assetra.co
   mcp: https://assetra.co/mcp
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Slab photos, portfolio management & auction alerts
@@ -26,6 +26,7 @@ Turn photos of graded slabs (PSA, BGS, CGC, SGC) or cert numbers into exact-grad
 ### 2. Add slabs to portfolio (from photo or certs)
 - Call `add_slab_to_collection` for each confirmed cert number, passing `cost_usd`, `purchase_date` (YYYY-MM-DD) and `notes` whenever the user gave them.
 - If they didn't mention purchase cost or date, add the slabs immediately (don't block) and offer to record their cost basis later if they want P&L tracked.
+- A TAG cert (one letter and 7 digits, letter included) can be added too. TAG sales are fewer, so it may have no value yet; say so when it does not.
 
 ### 3. Mark slabs as sold
 - When the user shares a photo or cert(s) and says *"I sold these, mark them as sold"*:
@@ -56,7 +57,7 @@ If the user wants to save slabs, mark cards sold, or set auction alerts and acco
 
 - **claude.ai / Claude Desktop:** Settings -> Connectors -> **Add custom connector** -> URL `https://assetra.co/mcp/account` -> click **Connect** and approve sign-in on Assetra.
 - **Claude Code:** `claude mcp add --transport http assetra-account https://assetra.co/mcp/account` (then run `/mcp` to complete OAuth sign-in).
-- **ChatGPT:** Settings -> Apps & Connectors -> **Add custom connector** -> URL `https://assetra.co/mcp/account` -> choose **OAuth** authentication and sign in to Assetra.
+- **ChatGPT (web):** Plugins -> **+** -> **Add custom MCP server** -> URL `https://assetra.co/mcp/account` under Connection -> choose **OAuth** -> **Create as a plugin** and sign in to Assetra.
 - **Cursor:** add `"assetra-account": { "url": "https://assetra.co/mcp/account" }` to `.cursor/mcp.json` (or `~/.cursor/mcp.json`) and complete the OAuth sign-in prompt.
 - **Codex:** `codex mcp add assetra-account --url https://assetra.co/mcp/account` (or add `[mcp_servers.assetra_account]` with `url = "https://assetra.co/mcp/account"` in `~/.codex/config.toml`).
 
@@ -69,7 +70,7 @@ Permissions: OAuth grants collection/watchlist read, adding slabs by cert, recor
 | `search_sales` | Public | Sold comps across many cards, sorted by `date_price` (default), `price_desc` (highest), `price_asc` or `newest`, filtered by keywords, grader, grade, `set_key`, year, brand, marketplace, format, language, price range or date window. |
 | `search_live_listings` | Public | Open auctions (`format: auction`) and fixed-price listings (`buy_now`), sorted by `ending_soon`, `price_high` (highest bid/price), `delta_low` (best value under comps), `most_bids`, `price_low` or `newest`, plus `ends_within_hours`, `deal`, `min_value`/`max_value`, `pop_max`, `autograph` and `mba`. |
 | `price_slabs` | Public | Fast batch pricing for 1–25 slabs in one call using label text + optional cert (cache/DB only, never blocks on slow live grader scrapes). Returns exact-grade estimates, latest sales, pop & trade totals. |
-| `lookup_cert` | Public | Live PSA/CGC/BGS cert lookup: grader record, full-size slab photo URL, prior recorded sales of that exact cert, matched Assetra card & exact-grade estimate inline. |
+| `lookup_cert` | Public | Live PSA/CGC/BGS/TAG cert lookup: grader record & full-size slab photo URL, prior recorded sales of that exact cert, matched Assetra card & exact-grade estimate inline. TAG adds TAG's own population. |
 | `get_set` | Public | A set's numbered checklist (`set_key`), or the set directory with each set's key. |
 | `read_page` | Public | Any public page: guides, AI playbooks (`/ai/...`), insights, record sales, lot pages, `/methodology`. |
 | `get_my_collection` | Account | Read owned or sold slabs, total value, cost/gain and weekly move, with full sorts (`value`, `value_low`, `gain`, `gain_low`, `cost`, `cost_low`, `change`, `latest`) and filters (`grader`, `grade_min`/`grade_max`, `year_min`/`year_max`, `cost_not_set`, `unpriced_only`). |
@@ -77,7 +78,7 @@ Permissions: OAuth grants collection/watchlist read, adding slabs by cert, recor
 | `add_slab_to_collection` | Account | Add a slab by cert number (with optional `cost_usd`, `purchase_date`, `notes`) and return its exact-grade estimate inline. |
 | `update_slab` | Account | Update `cost_usd`, `purchase_date`, `purchase_source`, `notes`, `sale_state`, `asking_price_usd` or visibility on a slab already in My Collection. |
 | `mark_slab_sold` / `mark_slabs_sold` | Account | Mark one or up to 25 owned slabs as sold with `sold_price_usd`, `sold_at`, and optional `cost_usd` / `sold_source` (confirm prices & dates first). |
-| `watch_card` / `watch_cards` | Account | Watch one or up to 25 cards (by card id/URL or cert) with per-card or shared `grades` (omit for all grades). `add_slabs_to_collection` adds up to 25 slabs in one call. |
+| `watch_card` / `watch_cards` | Account | Watch one or up to 25 cards (by card id/URL, or a PSA/CGC/BGS cert) with per-card or shared `grades` (omit for all grades). `add_slabs_to_collection` adds up to 25 slabs in one call. |
 | `follow_auction` / `follow_auctions` | Account | Follow one or up to 25 live auction lots for new-bid alerts (push and Discord) and closing reminders. |
 | `unwatch_card` / `unfollow_auction` | Account | Stop alerts for a card or a lot when the user asks. |
 | `get_updates` | Account | What's new since a time or since they last looked: new sales and auctions on owned and watched cards, followed lots closing, portfolio moves. Returns `checked_at` to pass as `since` next time. |

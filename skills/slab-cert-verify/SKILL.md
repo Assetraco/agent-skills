@@ -1,23 +1,23 @@
 ---
 name: slab-cert-verify
-description: "Verify PSA, CGC and BGS graded card certification numbers with Assetra, retrieving the grader's official record, full-size slab photo URL, prior recorded sales of that exact cert across 8 venues, neutral cert observations, and matched card comps. Use when the user shares a cert number or slab photo to verify authenticity cues, check if a slab sold before, spot label mismatches, or price that exact slab."
+description: "Verify PSA, CGC, BGS and TAG graded card certification numbers with Assetra, retrieving the grader's official record and full-size slab photo URL, plus prior recorded sales of that exact cert across 8 venues, neutral cert observations, and matched card comps. Use when the user shares a cert number or slab photo to verify authenticity cues, check if a slab sold before, spot label mismatches, or price that exact slab."
 license: MIT
 compatibility: Needs network access to assetra.co. Works best with the Assetra MCP server; plain HTTPS GET works too.
 metadata:
   author: assetra
   homepage: https://assetra.co
   mcp: https://assetra.co/mcp
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
-# PSA, CGC & BGS cert verification and cert sale history
+# PSA, CGC, BGS & TAG cert verification, with sale history for PSA, CGC & BGS
 
-Look up any PSA, CGC or BGS certification number through Assetra to verify the grader's official record, inspect the full-size slab scan, check whether that exact cert has sold before across 8 marketplaces, and pull exact-grade comps for the matched card printing.
+Look up any PSA, CGC, BGS or TAG certification number through Assetra to verify the grader's official record and inspect the full-size slab scan. Also check whether that exact cert has sold before across 8 marketplaces, and pull exact-grade comps for the matched card printing.
 
 Use it for questions such as:
 
 - "Look up PSA cert 63571961 and check if it has sold before"
-- "Verify this BGS / CGC cert number and pull the grader's slab photo"
+- "Verify this BGS / CGC / TAG cert number and pull the grader's slab photo"
 - "Does this slab's label match the official grader record?"
 - "What did this exact cert last sell for, and what are current comps for this grade?"
 
@@ -26,13 +26,15 @@ Use it for questions such as:
 - **PSA:** 8 digits (or 9 digits starting with `1`).
 - **BGS (Beckett):** 10 digits starting with `00` (an 8-digit number without a grader hint is tried as PSA, then BGS).
 - **CGC:** 10 or 13 digits.
+- **TAG:** one letter and 7 digits, such as `C1070784`. The letter is part of the number, so always send it.
 - If a user shares a slab photo with blurry or glare-obscured digits, ask them to confirm the unclear digits before running `lookup_cert`.
 
 ## Workflow: verify, compare, price
 
-1. **Run `lookup_cert`** with `cert` and optional `grader` (`PSA`, `CGC`, or `BGS`).
+1. **Run `lookup_cert`** with `cert` and optional `grader` (`PSA`, `CGC`, `BGS`, or `TAG`).
    - A first lookup for an uncached cert can take up to 45 seconds while the grader's database is queried; repeats are cached.
    - If `status` is `not_found`, tell the user cleanly: re-check the digits/grader, and note that very recently graded slabs can take days to appear in the grader's database.
+   - A TAG cert also returns TAG's population (at that grade, higher, total). TAG sales are fewer: an estimate often rests on one or two sales, so give their count and dates. TAG Pristine 10 has no estimate, because recorded sales do not separate it from Gem Mint 10. Missing sales say nothing about the slab itself.
 2. **Compare the grader record against the listing or photo.**
    - Check card name, year, set, card number, variety/edition (e.g. 1st Edition vs Unlimited), language, and grade.
    - Surface the **full-size grader slab photo URL** so the user can visually compare holo pattern, centering, corners, label font and case against the seller's photos.
@@ -55,7 +57,7 @@ If the user wants to save slabs, mark cards sold, or set auction alerts and acco
 
 - **claude.ai / Claude Desktop:** Settings -> Connectors -> **Add custom connector** -> URL `https://assetra.co/mcp/account` -> click **Connect** and approve sign-in on Assetra.
 - **Claude Code:** `claude mcp add --transport http assetra-account https://assetra.co/mcp/account` (then run `/mcp` to complete OAuth sign-in).
-- **ChatGPT:** Settings -> Apps & Connectors -> **Add custom connector** -> URL `https://assetra.co/mcp/account` -> choose **OAuth** authentication and sign in to Assetra.
+- **ChatGPT (web):** Plugins -> **+** -> **Add custom MCP server** -> URL `https://assetra.co/mcp/account` under Connection -> choose **OAuth** -> **Create as a plugin** and sign in to Assetra.
 - **Cursor:** add `"assetra-account": { "url": "https://assetra.co/mcp/account" }` to `.cursor/mcp.json` (or `~/.cursor/mcp.json`) and complete the OAuth sign-in prompt.
 - **Codex:** `codex mcp add assetra-account --url https://assetra.co/mcp/account` (or add `[mcp_servers.assetra_account]` with `url = "https://assetra.co/mcp/account"` in `~/.codex/config.toml`).
 
@@ -68,7 +70,7 @@ Permissions: OAuth grants collection/watchlist read, adding slabs by cert, recor
 | `search_sales` | Public | Sold comps across many cards, sorted by `date_price` (default), `price_desc` (highest), `price_asc` or `newest`, filtered by keywords, grader, grade, `set_key`, year, brand, marketplace, format, language, price range or date window. |
 | `search_live_listings` | Public | Open auctions (`format: auction`) and fixed-price listings (`buy_now`), sorted by `ending_soon`, `price_high` (highest bid/price), `delta_low` (best value under comps), `most_bids`, `price_low` or `newest`, plus `ends_within_hours`, `deal`, `min_value`/`max_value`, `pop_max`, `autograph` and `mba`. |
 | `price_slabs` | Public | Fast batch pricing for 1–25 slabs in one call using label text + optional cert (cache/DB only, never blocks on slow live grader scrapes). Returns exact-grade estimates, latest sales, pop & trade totals. |
-| `lookup_cert` | Public | Live PSA/CGC/BGS cert lookup: grader record, full-size slab photo URL, prior recorded sales of that exact cert, matched Assetra card & exact-grade estimate inline. |
+| `lookup_cert` | Public | Live PSA/CGC/BGS/TAG cert lookup: grader record & full-size slab photo URL, prior recorded sales of that exact cert, matched Assetra card & exact-grade estimate inline. TAG adds TAG's own population. |
 | `get_set` | Public | A set's numbered checklist (`set_key`), or the set directory with each set's key. |
 | `read_page` | Public | Any public page: guides, AI playbooks (`/ai/...`), insights, record sales, lot pages, `/methodology`. |
 | `get_my_collection` | Account | Read owned or sold slabs, total value, cost/gain and weekly move, with full sorts (`value`, `value_low`, `gain`, `gain_low`, `cost`, `cost_low`, `change`, `latest`) and filters (`grader`, `grade_min`/`grade_max`, `year_min`/`year_max`, `cost_not_set`, `unpriced_only`). |
@@ -76,7 +78,7 @@ Permissions: OAuth grants collection/watchlist read, adding slabs by cert, recor
 | `add_slab_to_collection` | Account | Add a slab by cert number (with optional `cost_usd`, `purchase_date`, `notes`) and return its exact-grade estimate inline. |
 | `update_slab` | Account | Update `cost_usd`, `purchase_date`, `purchase_source`, `notes`, `sale_state`, `asking_price_usd` or visibility on a slab already in My Collection. |
 | `mark_slab_sold` / `mark_slabs_sold` | Account | Mark one or up to 25 owned slabs as sold with `sold_price_usd`, `sold_at`, and optional `cost_usd` / `sold_source` (confirm prices & dates first). |
-| `watch_card` / `watch_cards` | Account | Watch one or up to 25 cards (by card id/URL or cert) with per-card or shared `grades` (omit for all grades). `add_slabs_to_collection` adds up to 25 slabs in one call. |
+| `watch_card` / `watch_cards` | Account | Watch one or up to 25 cards (by card id/URL, or a PSA/CGC/BGS cert) with per-card or shared `grades` (omit for all grades). `add_slabs_to_collection` adds up to 25 slabs in one call. |
 | `follow_auction` / `follow_auctions` | Account | Follow one or up to 25 live auction lots for new-bid alerts (push and Discord) and closing reminders. |
 | `unwatch_card` / `unfollow_auction` | Account | Stop alerts for a card or a lot when the user asks. |
 | `get_updates` | Account | What's new since a time or since they last looked: new sales and auctions on owned and watched cards, followed lots closing, portfolio moves. Returns `checked_at` to pass as `since` next time. |
