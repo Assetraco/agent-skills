@@ -2,7 +2,7 @@
 
 Official [Assetra for AI](https://assetra.co/ai) skills, MCP setup guides, and OpenAPI reference for AI agents ([assetra.co/ai](https://assetra.co/ai) · [assetra.co](https://assetra.co)). They teach Claude, ChatGPT, Cursor, Codex and any agent that loads [Agent Skills](https://agentskills.io) how to value graded cards with real market receipts, audit live auctions, verify PSA/BGS/CGC/TAG cert numbers, price One Piece & Pokémon slabs, scan slab photos, manage an Assetra portfolio, mark cards as sold, and set auction watchlist alerts.
 
-Assetra records completed sales of graded cards (PSA, BGS, CGC, TAG) across eBay, Goldin, Fanatics Collect, Heritage, ALT, SNKRDUNK, Cardova and PokeColor for Pokémon, One Piece, Magic: The Gathering and Yu-Gi-Oh!. Every price comes with the completed sales behind it.
+Assetra records completed sales of graded cards (PSA, BGS, CGC, SGC, TAG) across eBay, Goldin, Fanatics Collect, Heritage, ALT, SNKRDUNK, Cardova and PokeColor for Pokémon, One Piece, Magic: The Gathering and Yu-Gi-Oh!. Every price comes with the completed sales behind it.
 
 ## Skills
 
@@ -19,7 +19,7 @@ Assetra records completed sales of graded cards (PSA, BGS, CGC, TAG) across eBay
 
 | Endpoint | Auth | What it gives your AI |
 | --- | --- | --- |
-| **`https://assetra.co/mcp`** | None (free) | **13 read-only public tools** — card search, per-grade comps & evidence, sold comps feed, live auctions/listings (with cert number search, serialized cards and sequential certs), house auction events, market pulse, pre-bid lot audits, Instagram Slab Stories, news & releases, fast batch `price_slabs` (up to 25 slabs by label + cached cert), live cert lookup (with grader photo, prior cert sales & exact-grade estimate), set checklists, and public guides/playbooks. |
+| **`https://assetra.co/mcp`** | None (free) | **13 read-only public tools** — card search, per-grade comps & evidence, sold comps feed, live auctions/listings (with cert number search, serialized cards, sequential certs and BGS subgrades), house auction events, market pulse, pre-bid lot audits, Instagram Slab Stories, news & releases, fast batch `price_slabs` (up to 25 slabs by label + cached cert), live cert lookup (with grader photo, prior cert sales & exact-grade estimate), set checklists, and public guides/playbooks. |
 | **`https://assetra.co/mcp/account`** | OAuth 2.1 (PKCE) | **All 13 public tools + 14 personal account tools (27 total)** — read & filter your collection & watchlist, update cost basis/notes, batch add/watch/follow/mark-sold up to 25 slabs/lots, and poll unseen changes via `get_updates`. |
 
 > **Account OAuth permissions:** Signing in to `/mcp/account` lets your assistant view your collection & watchlist, add slabs, record purchase cost / mark slabs sold, and set watchlist alerts. It **cannot** permanently delete slabs from your collection, read your email/password, or change account settings. Disconnect any time by removing the connector from your AI client.
@@ -132,8 +132,8 @@ Skills: copy the folders in `skills/` to `~/.codex/skills/`.
 | --- | --- |
 | `search_cards` | Card ids for a name, nickname, set, number or year, with each printing's recorded-sales count |
 | `get_card` | A card's value at every grade + reference image URL, or one grade's estimate with the exact sales behind it, population, weekly history, multi-card lots and live listings |
-| `search_sales` | Sold comps across the catalogue, by grade, set, year, game, marketplace, format, value range, date window, `serialized` (numbered cards), or sort (`date_price`, `price_desc`, `price_asc`, `newest`) |
-| `search_live_listings` | Open auctions and fixed-price listings, sorted by `ending_soon`, `price_high`, `price_low`, `delta_low`, `most_bids`, or `newest` with value, pop, closing-window and tag filters. `cert` finds listings by full or partial cert number, `serialized` keeps numbered cards, `sequential_certs` keeps multi-card lots with consecutive certs |
+| `search_sales` | Sold comps across the catalogue, by grade, set, year, game, marketplace, format, value range, date window, `serialized` (numbered cards), BGS `subgrades`, or sort (`date_price`, `price_desc`, `price_asc`, `newest`) |
+| `search_live_listings` | Open auctions and fixed-price listings, sorted by `ending_soon`, `price_high`, `price_low`, `delta_low`, `most_bids`, or `newest` with value, pop, closing-window and tag filters. `cert` finds listings by full or partial cert number, `serialized` keeps numbered cards, `sequential_certs` keeps multi-card lots with consecutive certs, `subgrades` finds BGS slabs by exact subgrades (`"10"` = quad 10) |
 | `get_auction_events` | Closing and recently ended major house auctions (Goldin, Fanatics Collect, ALT, Heritage, Cardova), or one event in detail |
 | `get_market_pulse` | Cross-house snapshot: bid wars, lots ending soon, deals below comps, low-pop lots, top 30-day sales and set movers |
 | `get_lot_audit` | One lot's pre-bid audit: all-in cost, fair value bands, max hammer for a budget, cert record, other listings with sequential certs, and neutral flags |

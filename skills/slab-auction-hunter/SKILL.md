@@ -1,18 +1,18 @@
 ---
 name: slab-auction-hunter
-description: "Find and audit live graded trading card auctions (PSA, BGS, CGC) ending soon on eBay, Goldin, Fanatics Collect, Heritage Auctions, ALT and other venues using Assetra. Use when the user asks to hunt under-comp auctions ending today or this week, calculate max hammer bid with buyer's premium, inspect bidding or integrity notes before bidding, or follow an auction lot and watch cards for alerts."
+description: "Find and audit live graded trading card auctions (PSA, BGS, CGC, SGC, TAG) ending soon on eBay, Goldin, Fanatics Collect, Heritage Auctions, ALT and other venues using Assetra. Use when the user asks to hunt under-comp auctions ending today or this week, calculate max hammer bid with buyer's premium, inspect bidding or integrity notes before bidding, or follow an auction lot and watch cards for alerts."
 license: MIT
 compatibility: Needs network access to assetra.co. Works best with the Assetra MCP server; plain HTTPS GET works too.
 metadata:
   author: assetra
   homepage: https://assetra.co
   mcp: https://assetra.co/mcp
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Graded slab auction hunter & pre-bid audit
 
-Find open graded-card auctions (PSA, BGS, CGC) ending soon across 8 venues, compare the current bid (including buyer's premium) against exact-grade Assetra completed sales, check the slab's cert photo and prior cert sales, and follow promising lots or watch the card for future auctions.
+Find open graded-card auctions (PSA, BGS, CGC, SGC, TAG) ending soon across 8 venues, compare the current bid (including buyer's premium) against exact-grade Assetra completed sales, check the slab's cert photo and prior cert sales, and follow promising lots or watch the card for future auctions.
 
 Use it for questions such as:
 
@@ -70,8 +70,8 @@ Permissions: OAuth grants collection/watchlist read, adding slabs by cert, recor
 | --- | --- | --- |
 | `search_cards` | Public | Find a card's id from a name, nickname, set, number or year. Shows each printing's recorded-sales count. |
 | `get_card` | Public | One card: values for every grade, reference image URL, or with `grader` + `grade` the tier's estimated value, exact sales behind it, population and full sales history. `view`: `history`, `live`, `lots`, `evidence`. |
-| `search_sales` | Public | Sold comps across many cards, sorted by `date_price` (default), `price_desc` (highest), `price_asc` or `newest`, filtered by keywords, grader, grade, `set_key`, year, brand, marketplace, format, language, `serialized`, price range or date window. |
-| `search_live_listings` | Public | Open auctions (`format: auction`) and fixed-price listings (`buy_now`), sorted by `ending_soon`, `price_high` (highest bid/price), `delta_low` (best value under comps), `most_bids`, `price_low` or `newest`, plus `ends_within_hours`, `deal`, `min_value`/`max_value`, `pop_max`, `autograph`, `mba`, `serialized` (numbered cards), `cert` (full or partial cert number) and `sequential_certs` (multi-card lots with consecutive certs). |
+| `search_sales` | Public | Sold comps across many cards, sorted by `date_price` (default), `price_desc` (highest), `price_asc` or `newest`, filtered by keywords, grader, grade, `set_key`, year, brand, marketplace, format, language, `serialized`, BGS `subgrades`, price range or date window. |
+| `search_live_listings` | Public | Open auctions (`format: auction`) and fixed-price listings (`buy_now`), sorted by `ending_soon`, `price_high` (highest bid/price), `delta_low` (best value under comps), `most_bids`, `price_low` or `newest`, plus `ends_within_hours`, `deal`, `min_value`/`max_value`, `pop_max`, `autograph`, `mba`, `serialized` (numbered cards), `subgrades` (BGS; `"10"` = quad 10, or `"centering:10,corners:9.5"`), `cert` (full or partial cert number) and `sequential_certs` (multi-card lots with consecutive certs). |
 | `price_slabs` | Public | Fast batch pricing for 1–25 slabs in one call using label text + optional cert (cache/DB only, never blocks on slow live grader scrapes). Returns exact-grade estimates, latest sales, pop & trade totals. |
 | `lookup_cert` | Public | Live PSA/CGC/BGS/TAG cert lookup: grader record & full-size slab photo URL, prior recorded sales of that exact cert, matched Assetra card & exact-grade estimate inline. TAG adds TAG's own population. |
 | `get_set` | Public | A set's numbered checklist (`set_key`), or the set directory with each set's key. |

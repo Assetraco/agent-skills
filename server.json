@@ -3,7 +3,7 @@
   "name": "co.assetra/assetra",
   "title": "Assetra: graded trading card prices & portfolio",
   "description": "PSA/BGS/CGC comps across 8 venues, batch pricing, cert lookup, live auctions & OAuth portfolio.",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "websiteUrl": "https://assetra.co/ai",
   "repository": {
     "url": "https://github.com/Assetraco/agent-skills",
