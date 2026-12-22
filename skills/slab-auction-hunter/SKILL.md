@@ -7,7 +7,7 @@ metadata:
   author: assetra
   homepage: https://assetra.co
   mcp: https://assetra.co/mcp
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Graded slab auction hunter & pre-bid audit
@@ -24,7 +24,8 @@ Use it for questions such as:
 ## Workflow: scan, audit, calculate, follow
 
 1. **Find open auctions with the right sort.**
-   - Broad hunt: call `search_live_listings` with `format: "auction"` plus the right `sort`: `price_high` for top/most expensive auctions, `delta_low` (or `deal: true`) for best under-comp deals, `most_bids` for most active lots, or `ending_soon` (with optional `ends_within_hours`) for soonest closing — plus optional `q`, `brand`, `grader`, `grade`, `set_key`, `marketplace`, `min_value`/`max_value`, or `pop_max`.
+   - Broad hunt: call `search_live_listings` with `format: "auction"` plus the right `sort`: `price_high` for top/most expensive auctions, `delta_low` (or `deal: true`) for best under-comp deals, `most_bids` for most active lots, or `ending_soon` (with optional `ends_within_hours`) for soonest closing — plus optional `q`, `brand`, `grader`, `grade`, `set_key`, `marketplace`, `min_value`/`max_value`, `pop_max`, `serialized` or `sequential_certs`.
+   - Exact slab: call `search_live_listings` with `cert` (a full or partial cert number) to find its open listing.
    - Specific card: resolve via `search_cards` (or `lookup_cert` if you have a cert number) and call `get_card` with `view: "live"`.
 2. **Pull exact-grade completed comps.**
    - Call `get_card` with the matched card id plus `grader` and `grade`. Compare the live auction's all-in price against the Assetra estimate, recent completed sales, and sale count. Never compare a PSA 9 bid to a PSA 10 comp or collapse Black Label / Pristine into plain 10s.
@@ -69,8 +70,8 @@ Permissions: OAuth grants collection/watchlist read, adding slabs by cert, recor
 | --- | --- | --- |
 | `search_cards` | Public | Find a card's id from a name, nickname, set, number or year. Shows each printing's recorded-sales count. |
 | `get_card` | Public | One card: values for every grade, reference image URL, or with `grader` + `grade` the tier's estimated value, exact sales behind it, population and full sales history. `view`: `history`, `live`, `lots`, `evidence`. |
-| `search_sales` | Public | Sold comps across many cards, sorted by `date_price` (default), `price_desc` (highest), `price_asc` or `newest`, filtered by keywords, grader, grade, `set_key`, year, brand, marketplace, format, language, price range or date window. |
-| `search_live_listings` | Public | Open auctions (`format: auction`) and fixed-price listings (`buy_now`), sorted by `ending_soon`, `price_high` (highest bid/price), `delta_low` (best value under comps), `most_bids`, `price_low` or `newest`, plus `ends_within_hours`, `deal`, `min_value`/`max_value`, `pop_max`, `autograph` and `mba`. |
+| `search_sales` | Public | Sold comps across many cards, sorted by `date_price` (default), `price_desc` (highest), `price_asc` or `newest`, filtered by keywords, grader, grade, `set_key`, year, brand, marketplace, format, language, `serialized`, price range or date window. |
+| `search_live_listings` | Public | Open auctions (`format: auction`) and fixed-price listings (`buy_now`), sorted by `ending_soon`, `price_high` (highest bid/price), `delta_low` (best value under comps), `most_bids`, `price_low` or `newest`, plus `ends_within_hours`, `deal`, `min_value`/`max_value`, `pop_max`, `autograph`, `mba`, `serialized` (numbered cards), `cert` (full or partial cert number) and `sequential_certs` (multi-card lots with consecutive certs). |
 | `price_slabs` | Public | Fast batch pricing for 1–25 slabs in one call using label text + optional cert (cache/DB only, never blocks on slow live grader scrapes). Returns exact-grade estimates, latest sales, pop & trade totals. |
 | `lookup_cert` | Public | Live PSA/CGC/BGS/TAG cert lookup: grader record & full-size slab photo URL, prior recorded sales of that exact cert, matched Assetra card & exact-grade estimate inline. TAG adds TAG's own population. |
 | `get_set` | Public | A set's numbered checklist (`set_key`), or the set directory with each set's key. |

@@ -19,8 +19,8 @@ Assetra records completed sales of graded cards (PSA, BGS, CGC, TAG) across eBay
 
 | Endpoint | Auth | What it gives your AI |
 | --- | --- | --- |
-| **`https://assetra.co/mcp`** | None (free) | **8 read-only public tools** — card search, per-grade comps & evidence, sold comps feed, live auctions/listings, fast batch `price_slabs` (up to 25 slabs by label + cached cert), live cert lookup (with grader photo, prior cert sales & exact-grade estimate), set checklists, and public guides/playbooks. |
-| **`https://assetra.co/mcp/account`** | OAuth 2.1 (PKCE) | **All 8 public tools + 14 personal account tools (22 total)** — read & filter your collection & watchlist, update cost basis/notes, batch add/watch/follow/mark-sold up to 25 slabs/lots, and poll unseen changes via `get_updates`. |
+| **`https://assetra.co/mcp`** | None (free) | **13 read-only public tools** — card search, per-grade comps & evidence, sold comps feed, live auctions/listings (with cert number search, serialized cards and sequential certs), house auction events, market pulse, pre-bid lot audits, Instagram Slab Stories, news & releases, fast batch `price_slabs` (up to 25 slabs by label + cached cert), live cert lookup (with grader photo, prior cert sales & exact-grade estimate), set checklists, and public guides/playbooks. |
+| **`https://assetra.co/mcp/account`** | OAuth 2.1 (PKCE) | **All 13 public tools + 14 personal account tools (27 total)** — read & filter your collection & watchlist, update cost basis/notes, batch add/watch/follow/mark-sold up to 25 slabs/lots, and poll unseen changes via `get_updates`. |
 
 > **Account OAuth permissions:** Signing in to `/mcp/account` lets your assistant view your collection & watchlist, add slabs, record purchase cost / mark slabs sold, and set watchlist alerts. It **cannot** permanently delete slabs from your collection, read your email/password, or change account settings. Disconnect any time by removing the connector from your AI client.
 
@@ -132,8 +132,13 @@ Skills: copy the folders in `skills/` to `~/.codex/skills/`.
 | --- | --- |
 | `search_cards` | Card ids for a name, nickname, set, number or year, with each printing's recorded-sales count |
 | `get_card` | A card's value at every grade + reference image URL, or one grade's estimate with the exact sales behind it, population, weekly history, multi-card lots and live listings |
-| `search_sales` | Sold comps across the catalogue, by grade, set, year, game, marketplace, format, value range, date window, or sort (`date_price`, `price_desc`, `price_asc`, `newest`) |
-| `search_live_listings` | Open auctions and fixed-price listings, sorted by `ending_soon`, `price_high`, `price_low`, `delta_low`, `most_bids`, or `newest` with value, pop, closing-window and tag filters |
+| `search_sales` | Sold comps across the catalogue, by grade, set, year, game, marketplace, format, value range, date window, `serialized` (numbered cards), or sort (`date_price`, `price_desc`, `price_asc`, `newest`) |
+| `search_live_listings` | Open auctions and fixed-price listings, sorted by `ending_soon`, `price_high`, `price_low`, `delta_low`, `most_bids`, or `newest` with value, pop, closing-window and tag filters. `cert` finds listings by full or partial cert number, `serialized` keeps numbered cards, `sequential_certs` keeps multi-card lots with consecutive certs |
+| `get_auction_events` | Closing and recently ended major house auctions (Goldin, Fanatics Collect, ALT, Heritage, Cardova), or one event in detail |
+| `get_market_pulse` | Cross-house snapshot: bid wars, lots ending soon, deals below comps, low-pop lots, top 30-day sales and set movers |
+| `get_lot_audit` | One lot's pre-bid audit: all-in cost, fair value bands, max hammer for a budget, cert record, other listings with sequential certs, and neutral flags |
+| `get_slab_stories` | Private-market asks from Instagram Stories (asking prices, not completed sales) |
+| `get_news_and_releases` | Documented card highlights, market insights and upcoming set releases |
 | `price_slabs` | Fast batch pricing for 1–25 slabs in one call using label text + optional cert (cache/DB only, never blocks on slow live grader scrapes) |
 | `lookup_cert` | Live PSA, CGC, BGS or TAG cert lookup: grader slab photo URL, prior recorded sales of that exact cert, matched Assetra card, and exact-grade estimate inline |
 | `get_set` | A set's numbered checklist, or the set directory sorted by `market_cap`, `latest_sale`, `cards`, `clusters`, `population`, `name`, or `year` (plus `view: "specs"`) |
