@@ -1,14 +1,25 @@
-# Assetra Agent Skills: Graded Card Market Intelligence (TCG, Sports & Non-Sport)
+# Assetra Agent Skills: Graded Card Market Intelligence
 
-Official [Assetra for AI](https://assetra.co/ai) skills, MCP setup guides, and OpenAPI reference for AI agents ([assetra.co/ai](https://assetra.co/ai) · [assetra.co](https://assetra.co)). They teach Claude, ChatGPT, Cursor, Codex and any agent that loads [Agent Skills](https://agentskills.io) how to value graded cards with real market receipts, audit live auctions, verify PSA/BGS/CGC/TAG cert numbers, price TCG, sports, Marvel and Disney slabs, scan slab photos, manage an Assetra portfolio, mark cards as sold, and set auction watchlist alerts.
+Official [Assetra for AI](https://assetra.co/ai) skills, MCP setup guides, and OpenAPI reference for AI agents ([assetra.co/ai](https://assetra.co/ai) · [assetra.co](https://assetra.co)). They teach Claude, ChatGPT, Cursor, Codex and any agent that loads [Agent Skills](https://agentskills.io) how to value graded cards with real market receipts, audit live auctions, verify PSA/BGS/CGC/TAG cert numbers, price slabs across all 8 main categories, scan slab photos, manage an Assetra portfolio, mark cards as sold, and set auction watchlist alerts.
 
-Assetra records completed sales of graded cards (PSA, BGS, CGC, SGC, TAG) across eBay, Goldin, Fanatics Collect, Heritage, ALT, SNKRDUNK, Cardova and PokeColor across trading card games (Pokémon, One Piece, Magic: The Gathering, Yu-Gi-Oh!, Star Wars, Dragon Ball, Disney Lorcana, Weiss Schwarz, Union Arena, Riftbound and more), sports cards (Basketball, Baseball, Football, Soccer, Hockey, Boxing/Wrestling/MMA, Racing, Tennis, Golf) and non-sport collectibles (Marvel, Disney, Garbage Pail Kids and more). Every price comes with the completed sales behind it.
+Assetra records completed sales of graded cards (PSA, BGS, CGC, SGC, TAG) across eBay, Goldin, Fanatics Collect, Heritage, ALT, SNKRDUNK, Cardova and PokeColor across 8 main categories:
+
+- **Pokémon:** English, Japanese, Chinese, other languages
+- **Sports:** Basketball, Baseball, Football, Soccer, Hockey, Racing, Tennis, Golf, Combat Sports, Multi-Sport
+- **One Piece:** English, Japanese, Chinese
+- **Magic:** Magic: The Gathering, including Universes Beyond (Marvel, Final Fantasy and others)
+- **Disney:** Disney cards, Lorcana
+- **Marvel:** Marvel trading cards
+- **More TCG:** Yu-Gi-Oh!, Dragon Ball, Weiss Schwarz, Union Arena, Gundam, Riftbound, Digimon, Naruto, Final Fantasy, Other TCG
+- **Pop Culture:** Star Wars, SpongeBob, Garbage Pail Kids, DC, VeeFriends, Fortnite, Nintendo, Other
+
+Every price comes with the completed sales behind it.
 
 ## Skills
 
 | Skill | Use it when someone asks… |
 | --- | --- |
-| [`trading-card-valuation`](skills/trading-card-valuation/SKILL.md) | What is this graded card or slab worth (TCG, sports, Marvel, Disney, Star Wars)? Recent comps, cert lookups, set checklists, record sales. |
+| [`trading-card-valuation`](skills/trading-card-valuation/SKILL.md) | What is this graded card or slab worth (Pokémon, Sports, One Piece, Magic, Disney, Marvel, More TCG or Pop Culture)? Recent comps, cert lookups, set checklists, record sales. |
 | [`pokemon-card-prices`](skills/pokemon-card-prices/SKILL.md) | How much is my Pokémon card worth? PSA 10 vs PSA 9? 1st Edition vs Unlimited? Japanese prices? Pokémon auctions ending soon? |
 | [`one-piece-card-prices`](skills/one-piece-card-prices/SKILL.md) | How much is a One Piece Manga Rare, Leader Alt Art or SP worth? English vs Japanese comps? PSA 10 vs BGS 10 Black Label or CGC Pristine 10? |
 | [`slab-auction-hunter`](skills/slab-auction-hunter/SKILL.md) | Find under-comp graded auctions ending soon across 8 venues, compute max hammer bid with buyer's premium, review neutral bidding/integrity notes, and follow lots. |

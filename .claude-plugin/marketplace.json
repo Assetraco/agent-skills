@@ -2,7 +2,7 @@
   "name": "assetra",
   "owner": { "name": "Assetra", "url": "https://assetra.co" },
   "metadata": {
-    "description": "Graded trading card prices, slab-photo portfolio tools and auction alerts for AI agents: sold comps, per-grade values with evidence, live auctions, cert lookups and OAuth collection management."
+    "description": "Graded card prices across 8 main categories (Pokémon, Sports, One Piece, Magic, Disney, Marvel, More TCG, Pop Culture), slab-photo portfolio tools and auction alerts for AI agents."
   },
   "plugins": [
     {
