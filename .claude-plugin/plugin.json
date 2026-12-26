@@ -1,7 +1,7 @@
 {
   "name": "assetra",
-  "version": "1.6.1",
-  "description": "Graded card prices across 8 main categories (Pokémon, Sports, One Piece, Magic, Disney, Marvel, More TCG, Pop Culture), slab-photo valuation, auction audits, portfolio tracking and watchlist digests from Assetra (PSA, BGS, CGC, SGC, TAG).",
+  "version": "1.6.2",
+  "description": "Graded and raw card prices across 10 main categories (Pokémon, Sports, One Piece, Magic, Disney, Marvel, Star Wars, Riftbound, More TCG, Pop Culture), slab-photo valuation, auction audits, portfolio tracking and watchlist digests from Assetra (PSA, BGS, CGC, SGC, TAG).",
   "author": { "name": "Assetra", "url": "https://assetra.co" },
   "homepage": "https://assetra.co/ai",
   "license": "MIT",

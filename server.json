@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "co.assetra/assetra",
   "title": "Assetra: graded card prices & portfolio",
-  "description": "PSA/BGS/CGC/TAG comps across Pokémon, Sports, One Piece, Magic, Disney, Marvel, TCG & Pop Culture.",
-  "version": "1.4.1",
+  "description": "PSA/BGS/CGC/TAG comps across Pokémon, Sports, One Piece, Magic, Disney, Marvel, Star Wars & more.",
+  "version": "1.4.2",
   "websiteUrl": "https://assetra.co/ai",
   "repository": {
     "url": "https://github.com/Assetraco/agent-skills",
