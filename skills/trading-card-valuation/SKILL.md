@@ -1,18 +1,18 @@
 ---
 name: trading-card-valuation
-description: "Value graded trading cards with Assetra, covering sold comps, per-grade estimated values with the sales behind them, live auctions and listings, PSA/CGC/BGS/TAG cert lookups, population reports and set checklists for Pokémon, One Piece, Magic: The Gathering and Yu-Gi-Oh!. Use when the user asks what a graded card or slab is worth, for recent sales or comps, PSA 10 vs PSA 9 prices, auctions ending soon, a cert number, a set checklist or record sales."
+description: "Value graded collectible cards with Assetra, covering sold comps, per-grade estimated values with the sales behind them, live auctions and listings, PSA/CGC/BGS/TAG cert lookups, population reports and set checklists across TCGs (Pokémon, One Piece, Magic: The Gathering, Yu-Gi-Oh!, Star Wars, Dragon Ball, Disney Lorcana, Weiss Schwarz, Riftbound and more), sports cards (Basketball, Baseball, Football, Soccer, Hockey) and non-sport collectibles (Marvel, Disney). Use when the user asks what a graded card or slab is worth, for recent sales or comps, PSA 10 vs PSA 9 prices, auctions ending soon, a cert number, a set checklist or record sales."
 license: MIT
 compatibility: Needs network access to assetra.co. Works best with the Assetra MCP server; plain HTTPS GET works too.
 metadata:
   author: assetra
   homepage: https://assetra.co
   mcp: https://assetra.co/mcp
-  version: "1.5.0"
+  version: "1.6.0"
 ---
 
-# Graded trading card valuation
+# Graded card valuation (TCG, sports & non-sport)
 
-Assetra records completed sales of graded cards (PSA, BGS, CGC, SGC, TAG) from eBay, Goldin, Fanatics Collect, Heritage, ALT and other venues, and tracks open auctions and fixed-price listings, for Pokémon, One Piece, Magic: The Gathering and Yu-Gi-Oh!. Every price is in USD and comes with the sales behind it and links to the original listings. No account or API key is needed.
+Assetra records completed sales of graded cards (PSA, BGS, CGC, SGC, TAG) from eBay, Goldin, Fanatics Collect, Heritage, ALT and other venues, and tracks open auctions and fixed-price listings across trading card games (Pokémon, One Piece, Magic: The Gathering, Yu-Gi-Oh!, Star Wars, Dragon Ball, Disney Lorcana, Weiss Schwarz, Union Arena, Riftbound and more), sports cards (Basketball, Baseball, Football, Soccer, Hockey, Boxing/Wrestling/MMA, Racing, Tennis, Golf) and non-sport collectibles (Marvel, Disney, Garbage Pail Kids and more). Every price is in USD and comes with the sales behind it and links to the original listings. No account or API key is needed.
 
 Use it for questions such as:
 
@@ -29,7 +29,7 @@ Use it for questions such as:
 3. **Verify before quoting.** Prefer the estimate and dated completed sales over a single outlier. If the user asked about buying, add open listings (`search_live_listings` or `view: live`).
 4. **Slab in hand?** `lookup_cert` with the cert number gives the grader's record and the matching card, then go to step 2.
 
-Games: `brand` is `pokemon`, `one-piece`, `magic-the-gathering` or `yu-gi-oh` on the sales and live searches. Price guides per game: `/prices/{brand}`, record sales at `/prices/{brand}/most-expensive`.
+Categories & games: pass `brand` on `search_sales` and `search_live_listings` with TCG keys (`pokemon`, `one-piece`, `magic-the-gathering`, `yu-gi-oh`, `star-wars`, `dragon-ball`, `disney-lorcana`, `weiss-schwarz`, `union-arena`, `gundam`, `riftbound`, `digimon`), `non-sport` (Marvel, Disney, Garbage Pail Kids), `sports` (all sports combined), or a single sport (`basketball`, `baseball`, `football`, `soccer`, `hockey`, `boxing-wrestling-mma`, `racing`, `tennis`, `golf`). Franchise price guides: `/prices/{brand}` (`pokemon`, `one-piece`, `magic-the-gathering`, `yu-gi-oh`), record sales at `/prices/{brand}/most-expensive`.
 
 ## Connect
 

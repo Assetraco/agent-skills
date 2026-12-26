@@ -1,9 +1,9 @@
 {
   "name": "assetra",
   "version": "1.6.0",
-  "description": "Graded trading card prices, slab-photo valuation, auction audits, portfolio tracking and watchlist digests from Assetra (PSA, BGS, CGC).",
+  "description": "Graded card prices across TCGs, sports, Marvel & Disney, slab-photo valuation, auction audits, portfolio tracking and watchlist digests from Assetra (PSA, BGS, CGC, SGC, TAG).",
   "author": { "name": "Assetra", "url": "https://assetra.co" },
   "homepage": "https://assetra.co/ai",
   "license": "MIT",
-  "keywords": ["trading cards", "pokemon", "one-piece", "mtg", "yugioh", "psa", "bgs", "cgc", "graded cards", "comps", "prices", "auctions", "portfolio", "mcp"]
+  "keywords": ["trading cards", "sports cards", "pokemon", "one-piece", "mtg", "yugioh", "star-wars", "disney-lorcana", "marvel", "disney", "basketball", "baseball", "football", "psa", "bgs", "cgc", "tag", "graded cards", "comps", "prices", "auctions", "portfolio", "mcp"]
 }
