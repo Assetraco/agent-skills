@@ -7,12 +7,12 @@ metadata:
   author: assetra
   homepage: https://assetra.co
   mcp: https://assetra.co/mcp
-  version: "1.6.1"
+  version: "1.6.2"
 ---
 
-# Graded card valuation
+# Collectible card valuation
 
-Assetra records completed sales of graded cards (PSA, BGS, CGC, SGC, TAG) from eBay, Goldin, Fanatics Collect, Heritage, ALT and other venues, and tracks open auctions and fixed-price listings across 8 main categories: Pokémon (English, Japanese, Chinese and other languages), Sports (Basketball, Baseball, Football, Soccer, Hockey, Racing, Tennis, Golf, Combat Sports, Multi-Sport), One Piece (English, Japanese, Chinese), Magic (including Universes Beyond), Disney (Disney cards and Lorcana), Marvel, More TCG (Yu-Gi-Oh!, Dragon Ball, Weiss Schwarz, Union Arena, Gundam, Riftbound, Digimon, Naruto, Final Fantasy and more), and Pop Culture (Star Wars, SpongeBob, Garbage Pail Kids, DC, VeeFriends, Fortnite, Nintendo and more). Every price is in USD and comes with the sales behind it and links to the original listings. No account or API key is needed.
+Assetra records completed sales of graded cards (PSA, BGS, CGC, SGC, TAG) and tracks raw (ungraded) cards alongside open auctions and fixed-price listings from eBay, Goldin, Fanatics Collect, Heritage, ALT and other venues across 8 main categories: Pokémon (English, Japanese, Chinese and other languages), Sports (Basketball, Baseball, Football, Soccer, Hockey, Racing, Tennis, Golf, Combat Sports, Multi-Sport), One Piece (English, Japanese, Chinese), Magic (including Universes Beyond), Disney (Disney cards and Lorcana), Marvel, More TCG (Yu-Gi-Oh!, Dragon Ball, Weiss Schwarz, Union Arena, Gundam, Riftbound, Digimon, Naruto, Final Fantasy and more), and Pop Culture (Star Wars, SpongeBob, Garbage Pail Kids, DC, VeeFriends, Fortnite, Nintendo and more). Every price is in USD and comes with the sales behind it and links to the original listings. No account or API key is needed.
 
 Use it for questions such as:
 
